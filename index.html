@@ -276,7 +276,31 @@ body{background:#b8d3dc}
 .toast{border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.28)}
 #vign{background:radial-gradient(ellipse at center,rgba(0,0,0,0) 48%,rgba(20,12,4,.24) 100%)}
 @media(max-width:760px){#build{border-radius:13px}}
-@media(prefers-reduced-motion:reduce){.card,.tool,#speed button,.btn{transition:none}}
+@media(prefers-reduced-motion:reduce){.card,.tool,#speed button,.btn{transition:none}}/* MENU FRAME v2: wooden board, gold corners, logo sign */
+#mwrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;max-height:98vh;--lgw:min(560px,86vw,46vh)}
+#mlogo{display:none;width:var(--lgw);margin:0 0 6px;text-align:center;pointer-events:none;animation:introIn .9s ease-out both}
+#intro[data-scr="main"] #mlogo{display:block}
+#mlogo svg{width:100%;height:auto;display:block;overflow:visible}
+#mlogo .tag{font:800 clamp(10px,min(2.3vh,3.3vw),20px) Cinzel;color:#fff3d6;letter-spacing:.08em;text-shadow:0 2px 0 #3a2008,0 0 14px rgba(0,0,0,.7),0 0 3px #000;margin-top:-2px;white-space:nowrap}
+.mfr{position:relative;min-height:0;display:flex}
+#intro .box#menu{background:linear-gradient(180deg,rgba(44,26,10,.22),rgba(14,8,3,.5)),var(--wood,none) 0 0/512px,#3a2614;border:2px solid #c8953e;border-radius:12px;box-shadow:0 0 0 3px #24150a,0 0 0 5px rgba(214,160,72,.55),0 26px 70px rgba(0,0,0,.62),inset 0 0 0 1px rgba(255,226,160,.18),inset 0 0 60px rgba(0,0,0,.5);max-height:92vh}
+#intro[data-scr="main"] .box#menu{max-height:calc(96vh - var(--lgw) * .37 - 44px)}
+.mco{position:absolute;width:52px;height:52px;background:var(--corner) no-repeat 0 0/100%;pointer-events:none;z-index:3}
+.mco.tl{left:-9px;top:-9px}.mco.tr{right:-9px;top:-9px;transform:scaleX(-1)}.mco.bl{left:-9px;bottom:-9px;transform:scaleY(-1)}.mco.br{right:-9px;bottom:-9px;transform:scale(-1,-1)}
+#menu .mode{background:linear-gradient(165deg,rgba(124,78,34,.5),rgba(22,12,5,.8)),var(--wood,none) 0 0/512px;border:1.5px solid rgba(218,170,88,.72);box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,232,170,.2),0 5px 12px rgba(0,0,0,.4)}
+#menu .mode:hover{border-color:#f6d98e;box-shadow:inset 0 0 0 1px rgba(0,0,0,.45),0 0 0 2px rgba(246,217,142,.35),0 10px 24px rgba(0,0,0,.5)}
+#menu .mi{background:linear-gradient(rgba(96,60,28,.55),rgba(24,14,6,.82)),var(--wood,none) 0 0/512px;border-color:rgba(218,170,88,.55)}
+#menu .mrow{background:rgba(10,6,2,.45);border-color:rgba(218,170,88,.42)}
+#menu .btn{border-color:rgba(226,180,96,.75)}
+#menu .btn.on{color:#24160a}
+#menu .go,#menu .go2{font:800 16px Cinzel;letter-spacing:.07em;text-transform:uppercase;padding:11px 30px;border:2px solid #f6dc96;border-radius:10px;background:linear-gradient(#f6d77e,#d19c3e 55%,#a06c20);color:#2a1606;box-shadow:0 0 0 2px #3a210b,0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.55)}
+#menu .go2{font-size:14px;padding:8px 22px}
+#menu .mhd h1{font-size:36px;letter-spacing:.04em}
+#menu h4,#menu .mh2{text-shadow:0 2px 0 #1e1006}
+#intro .mbg svg{position:absolute;inset:0}
+#intro .mbg .l1{animation:mbgDrift 70s ease-in-out infinite alternate;will-change:transform}
+@media (prefers-reduced-motion:reduce){#intro .mbg .l1,#mlogo{animation:none}}
+
 
 </style>
 </head>
@@ -366,7 +390,7 @@ body{background:#b8d3dc}
   </div>
   <div id="bmain"><div id="tabs"></div><div id="cards"></div></div>
 </div>
-<div id="intro"><div class="box panel" id="menu"></div></div>
+<div id="intro"><div id="mwrap"><div id="mlogo"></div><div class="mfr"><div class="box panel" id="menu"></div><i class="mco tl"></i><i class="mco tr"></i><i class="mco bl"></i><i class="mco br"></i></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -3124,7 +3148,7 @@ function bannerURL(B,vert,w,h){const c=document.createElement('canvas');c.width=
 function symURL(k,col){const c=document.createElement('canvas');c.width=c.height=40;const g=c.getContext('2d');g.translate(4,4);g.fillStyle=col||'#f1dca8';BSYM[k].d(g);return c.toDataURL();}
 function slotInfo(slot){const sv=readSave(slot);if(!sv||sv.v!==2)return null;const d=new Date(sv.date);const m=sv.mission?missionById(sv.mission):null;
  return{sv,txt:`${(sv.prof&&sv.prof.town)||'Neuland'}${m?' · '+m.n:''} · ${d.toLocaleDateString('de-CH')} ${d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})} · ${(sv.b||[]).length} Gebäude · ${sv.pop||0} Einwohner`};}
-function menuHTML(){const P=PROF,B=P.banner;const head=`<div class="mhd"><img class="mban" alt="" src="${bannerURL(B,false,240,144)}"><div><h1>NEULAND</h1><div class="sub">${P.player?'Willkommen, '+esc(P.player)+'!':'Gründe deine Siedlung im unberührten Tal'} · ${esc(P.town||'Neuland')}</div></div></div>`;
+function menuHTML(){const P=PROF,B=P.banner;const head=`<div class="mhd"><img class="mban" alt="" src="${bannerURL(B,false,240,144)}"><div><h1>${esc(P.town||'Neuland')}</h1><div class="sub">${P.player?'Willkommen, '+esc(P.player)+'! · ':''}Gründe deine Siedlung im unberührten Tal</div></div></div>`;
  if(MENU==='main'){const totS=CAMP.flatMap(c=>c.m).reduce((s,m)=>s+starsOf(m.id),0),maxS=CAMP.flatMap(c=>c.m).length*3,scS=SCEN.reduce((s,m)=>s+starsOf(m.id),0);
   const nextC=CAMP.flatMap(c=>c.m).find(m=>!starsOf(m.id));const scOpen=missionOpen(SCEN[0]);
   let h=head+`<div class="modes">
@@ -3172,75 +3196,168 @@ function menuHTML(){const P=PROF,B=P.banner;const head=`<div class="mhd"><img cl
  return'';}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 
-/* ================= MENU BACKGROUNDS: a painted scene per menu screen (the 3D view pauses behind it) ================= */
-const MBG={el:null,k:''};
+/* ================= MENU BACKGROUNDS v2: painted scenes per menu screen, wooden frame, logo (the 3D view pauses behind it) ================= */
+const MBG={el:null,k:'',init:0,wood:''};
 function mbgRng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
-function mbgHouse(x,y,s,roof,o){o=o||{};const w=34*s,h=24*s,r=18*s,wall=o.wall||'#efe3c8',win=o.lit?'#ffd36a':(o.win||'#41566b');
- return`<rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" fill="${wall}"/><path d="M${x-w/2-4*s} ${y-h+1}L${x} ${y-h-r}L${x+w/2+4*s} ${y-h+1}Z" fill="${roof}"/><rect x="${x-w/2}" y="${y-h}" width="${w}" height="${3*s}" fill="rgba(0,0,0,.12)"/><rect x="${x-4*s}" y="${y-12*s}" width="${8*s}" height="${12*s}" fill="${o.door||'#6a4428'}"/><rect x="${x+7*s}" y="${y-19*s}" width="${7*s}" height="${7*s}" fill="${win}"/><rect x="${x-14*s}" y="${y-19*s}" width="${7*s}" height="${7*s}" fill="${win}"/>`;}
-function mbgTree(x,y,s,c1,c2){return`<rect x="${x-2*s}" y="${y-10*s}" width="${4*s}" height="${10*s}" fill="#5a3d24"/><circle cx="${x}" cy="${y-20*s}" r="${13*s}" fill="${c1}"/><circle cx="${x-5*s}" cy="${y-24*s}" r="${7*s}" fill="${c2}"/>`;}
-function mbgPine(x,y,s,c){return`<path d="M${x} ${y-46*s}L${x+14*s} ${y-8*s}L${x-14*s} ${y-8*s}Z" fill="${c}"/><rect x="${x-2*s}" y="${y-9*s}" width="${4*s}" height="${9*s}" fill="#4a3220"/>`;}
-function mbgClouds(c,op){return`<g class="mc" opacity="${op}">${[[220,150,1],[640,95,.8],[1080,170,1.15],[1420,110,.75]].map(([x,y,s])=>`<g fill="${c}"><ellipse cx="${x}" cy="${y}" rx="${80*s}" ry="${24*s}"/><ellipse cx="${x-38*s}" cy="${y-12*s}" rx="${40*s}" ry="${24*s}"/><ellipse cx="${x+30*s}" cy="${y-18*s}" rx="${46*s}" ry="${30*s}"/></g>`).join('')}</g>`;}
-function mbgVillage(cx,cy,pal,ban){let h='';const R=pal.roofs;
- // castle with the player's banner
- h+=`<rect x="${cx-40}" y="${cy-70}" width="80" height="70" fill="${pal.stone}"/><rect x="${cx-56}" y="${cy-92}" width="26" height="92" fill="${pal.stone2}"/><rect x="${cx+30}" y="${cy-92}" width="26" height="92" fill="${pal.stone2}"/><path d="M${cx-60} ${cy-92}L${cx-43} ${cy-122}L${cx-26} ${cy-92}Z" fill="${pal.tower}"/><path d="M${cx+26} ${cy-92}L${cx+43} ${cy-122}L${cx+60} ${cy-92}Z" fill="${pal.tower}"/><path d="M${cx-46} ${cy-70}L${cx} ${cy-104}L${cx+46} ${cy-70}Z" fill="${R[0]}"/><rect x="${cx-9}" y="${cy-26}" width="18" height="26" rx="9" fill="#4a3020"/>`;
- h+=`<rect x="${cx-1.5}" y="${cy-170}" width="3" height="68" fill="#6b5a44"/>`+(ban?`<image href="${ban}" x="${cx+1}" y="${cy-168}" width="54" height="34"/>`:'');
- const HS=[[-150,26,.95,1],[-95,40,1.05,2],[-205,52,.9,0],[105,30,1,2],[165,46,.92,0],[225,24,.85,1],[-40,58,.8,1],[60,62,.85,0]];
- for(const[dx,dy,s,k]of HS)h+=mbgHouse(cx+dx,cy+dy,s,R[k%R.length],pal.house);
- // windmill
- const wx=cx+300,wy=cy+10;h+=`<path d="M${wx-16} ${wy}L${wx-11} ${wy-62}L${wx+11} ${wy-62}L${wx+16} ${wy}Z" fill="${pal.stone}"/><path d="M${wx-15} ${wy-62}L${wx} ${wy-80}L${wx+15} ${wy-62}Z" fill="${pal.thatch}"/><g class="mw" style="transform-origin:${wx}px ${wy-64}px">${[0,90,180,270].map(a=>`<rect x="${wx-4}" y="${wy-124}" width="8" height="58" fill="${pal.sail}" transform="rotate(${a} ${wx} ${wy-64})"/>`).join('')}</g>`;
- return h;}
-function mbgSVG(k){const B=PROF.banner,ban=bannerURL(B,false,240,144);let s='';const r=mbgRng(77);
- const sky=(id,st)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${st.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
- const day={roofs:['#b0503a','#46689a','#8a4e2e'],stone:'#c9bfae',stone2:'#b3a893',tower:'#46689a',thatch:'#d4b066',sail:'#f1e8d6',house:null};
- if(k==='kampagne'){// parchment map with the chapters
-  const pts=[[260,640],[520,470],[800,560],[1080,400],[1330,250]];const done=CAMP.map(c=>c.m.every(m=>starsOf(m.id)>0));
-  s+=`<defs><radialGradient id="pa" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#f1e2bb"/><stop offset=".7" stop-color="#e0c890"/><stop offset="1" stop-color="#b8945a"/></radialGradient></defs><rect width="1600" height="900" fill="url(#pa)"/>`;
-  s+=`<path d="M120 760C200 600 140 430 300 360C430 300 470 180 640 170C820 160 900 260 1060 220C1230 175 1330 120 1470 190C1560 240 1520 420 1460 520C1390 640 1440 760 1300 800C1100 860 900 790 700 820C480 850 220 880 120 760Z" fill="#dcc58c" stroke="#7a5a34" stroke-width="4"/>`;
-  for(let i=0;i<26;i++){const x=180+r()*1250,y=220+r()*540;if(Math.abs(y-(700-x*.3))<90)continue;s+=r()<.5?`<path d="M${x} ${y}l16 -28l16 28" fill="none" stroke="#7a5a34" stroke-width="3"/>`:`<circle cx="${x}" cy="${y}" r="9" fill="#9aa86a" stroke="#6a5a30" stroke-width="2"/>`;}
-  for(let i=0;i<14;i++){const x=40+r()*1500,y=40+r()*820;const on=(x<130||x>1500||y<150||y>830);if(on)s+=`<path d="M${x} ${y}q10 -8 20 0t20 0" fill="none" stroke="#7a6a4a" stroke-width="2.5" opacity=".7"/>`;}
-  s+=`<path d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="#8a2a2a" stroke-width="5" stroke-dasharray="4 14" stroke-linecap="round"/>`;
-  pts.forEach(([x,y],i)=>{s+=`<circle cx="${x}" cy="${y}" r="30" fill="${done[i]?'#e2b23a':'#f5ebd2'}" stroke="#6b4a2a" stroke-width="4"/><text x="${x}" y="${y+10}" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="28" fill="#4a2e14">${i+1}</text>`;});
-  s+=`<g transform="translate(1440 760)" stroke="#6b4a2a" stroke-width="3" fill="#f3e6c4"><circle r="46"/><path d="M0 -62L10 0L0 62L-10 0Z" fill="#8a2a2a"/><path d="M-62 0L0 10L62 0L0 -10Z"/></g><text x="1440" y="694" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="22" fill="#6b4a2a">N</text>`;
-  return s;}
- if(k==='szenario'){// sunset over the sea
-  s+=`<defs>${sky('sk',[[0,'#2f2d63'],[.45,'#b9577a'],[.72,'#f29a5a'],[1,'#ffd99a']])}${sky('se',[[0,'#7a4a72'],[1,'#25284f']])}</defs><rect width="1600" height="900" fill="url(#sk)"/>`;
-  s+=`<circle cx="820" cy="600" r="96" fill="#ffd27a"/><circle cx="820" cy="600" r="150" fill="#ffd27a" opacity=".18"/>`+mbgClouds('#f6b08a',.55);
-  s+=`<rect y="600" width="1600" height="300" fill="url(#se)"/>`;for(let i=0;i<9;i++)s+=`<rect x="${820-90+i*6-(i%3)*20}" y="${618+i*24}" width="${180-i*14}" height="5" rx="2" fill="#ffc77a" opacity="${.7-i*.06}"/>`;
-  s+=`<path d="M0 640C120 560 260 540 380 600L460 640Z" fill="#3a2944"/><path d="M1160 642C1260 560 1420 520 1600 590L1600 650Z" fill="#3a2944"/>`;
-  for(const[x,y]of[[120,600],[180,590],[1330,575],[1400,570],[1480,580]])s+=mbgPine(x,y,1.3,'#2c2036');
-  s+=`<g class="ship" fill="#2a1d30"><path d="M560 700L700 700L680 724L580 724Z"/><rect x="626" y="590" width="5" height="110"/><path d="M633 596L690 686L633 686Z"/><path d="M624 606L574 686L624 686Z"/></g>`;
-  return s;}
- if(k==='buch'){// night with stars
-  s+=`<defs>${sky('sk',[[0,'#0b1430'],[.7,'#24355f'],[1,'#3f4f7a']])}</defs><rect width="1600" height="900" fill="url(#sk)"/>`;
-  for(let i=0;i<140;i++){const x=r()*1600,y=r()*560,z=r();s+=`<circle class="${z>.85?'tw':''}" cx="${x}" cy="${y}" r="${.8+z*1.8}" fill="#fff" opacity="${.35+z*.6}"/>`;}
-  s+=`<circle cx="1260" cy="180" r="56" fill="#f4ecc8"/><circle cx="1284" cy="164" r="50" fill="#0f1a3a" opacity=".92"/>`;
-  s+=`<path d="M0 620C260 520 520 560 760 600S1260 520 1600 590V900H0Z" fill="#1c2b3e"/><path d="M0 840C300 800 600 830 900 836S1400 800 1600 830V900H0Z" fill="#14202e"/>`;
-  s+=mbgVillage(800,770,{roofs:['#3a2a3a','#2a3346','#3a2c22'],stone:'#2a3140',stone2:'#232a38',tower:'#1f2a3e',thatch:'#3a3326',sail:'#4a4a52',house:{wall:'#2c3442',lit:true,door:'#1a1a22'}},ban);
-  return s;}
- if(k==='profil'){// banners in the evening wind
-  s+=`<defs>${sky('sk',[[0,'#5a6fa8'],[.6,'#e4a37a'],[1,'#f6d6a0']])}</defs><rect width="1600" height="900" fill="url(#sk)"/>`+mbgClouds('#fbe1c6',.6);
-  s+=`<path d="M0 640C300 560 600 600 900 580S1400 540 1600 600V900H0Z" fill="#5f8a48"/><path d="M0 740C400 680 800 720 1200 700S1500 690 1600 720V900H0Z" fill="#4a733a"/>`;
-  for(const[x,y,sc]of[[260,700,1.25],[1340,690,1.15],[800,760,.9]])s+=`<rect x="${x-4}" y="${y-300*sc}" width="8" height="${300*sc}" fill="#5a4630"/><circle cx="${x}" cy="${y-300*sc}" r="10" fill="#e8c34a"/><image class="bw" href="${ban}" x="${x+4}" y="${y-292*sc}" width="${180*sc}" height="${108*sc}"/>`;
-  return s;}
- // landscapes: main (morning), frei (midday with fields), hilfe (misty)
- const P=k==='frei'?{sk:[[0,'#5aa6e0'],[.6,'#bfe2f1'],[1,'#e8f3ea']],mt:['#9ab4c8','#7f9db2'],h:['#86b45a','#6a9e48','#558a3c'],sun:[1300,150]}
-  :{sk:[[0,'#79b3df'],[.55,'#bfdff0'],[1,'#f7e4b6']],mt:['#9fb1c6','#7f97ad'],h:['#8ab75c','#6c9f49','#578b3d'],sun:[1220,250]};
- s+=`<defs>${sky('sk',P.sk)}<radialGradient id="sg"><stop offset="0" stop-color="#fff6d0"/><stop offset="1" stop-color="#fff6d0" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="900" fill="url(#sk)"/>`;
- s+=`<circle cx="${P.sun[0]}" cy="${P.sun[1]}" r="190" fill="url(#sg)"/><circle cx="${P.sun[0]}" cy="${P.sun[1]}" r="62" fill="#fff4c8"/>`+mbgClouds('#ffffff',.85);
- s+=`<path d="M0 470L140 360L260 420L420 290L560 400L700 330L860 420L1010 300L1180 410L1330 320L1480 400L1600 350V900H0Z" fill="${P.mt[0]}"/><path d="M1010 300L1050 330L1000 340Z M420 290L455 318L400 326Z" fill="#eef3f6"/>`;
- s+=`<path d="M0 520L180 450L330 500L520 430L700 500L880 450L1050 510L1240 440L1420 500L1600 460V900H0Z" fill="${P.mt[1]}"/>`;
- s+=`<path d="M0 600C220 540 420 560 620 600S1080 560 1300 580S1500 600 1600 590V900H0Z" fill="${P.h[0]}"/>`;
- if(k==='frei'){const F=['#d9c062','#a9c25a','#c9a24a','#8fb653','#e0cc78'];for(let i=0;i<9;i++){const x=80+i*170,y=640+(i%2)*28;s+=`<path d="M${x} ${y}L${x+150} ${y-14}L${x+170} ${y+40}L${x+14} ${y+56}Z" fill="${F[i%F.length]}"/>`;for(let q=1;q<5;q++)s+=`<path d="M${x+q*3} ${y+q*11}L${x+150+q*4} ${y-14+q*11}" stroke="rgba(0,0,0,.08)" stroke-width="3"/>`;}}
- s+=`<path d="M0 700C260 650 520 660 760 690S1240 650 1600 690V900H0Z" fill="${P.h[1]}"/>`;
- if(k!=='frei')s+=`<path d="M560 900C640 820 700 790 820 760S1000 700 1080 690" fill="none" stroke="#9fd0e6" stroke-width="26" stroke-linecap="round" opacity=".9"/>`;
- s+=mbgVillage(800,780,day,ban);
- for(let i=0;i<24;i++){const x=r()*1600,y=730+r()*120;if(Math.abs(x-800)<340&&y<850)continue;s+=r()<.45?mbgPine(x,y,.9+r()*.6,'#3f6e3a'):mbgTree(x,y,.9+r()*.6,'#4f8a3a','#6aa44a');}
- s+=`<path d="M0 862C300 845 600 856 900 864S1400 846 1600 858V900H0Z" fill="${P.h[2]}"/>`;
- if(k==='hilfe')s+=`<rect width="1600" height="900" fill="#eef2f0" opacity=".35"/>`;
+const MBP={
+ day:{sky:[[0,'#4a7fc0'],[.42,'#9cc6e8'],[.78,'#f6dcae'],[1,'#ffd9a0']],sun:'#fff6d2',glow:'#ffe7a8',rays:.13,cl:['#fffaf2','#e6c4ae'],mtn:['#8495bb','#c2cde0','#f6f4f0'],mtn2:'#90a2c2',hz:'#f3e2c0',forest:['#2f5b33','#457a3c','#22462a'],hill:'#5a8a44',mead:['#7fae4c','#a5c45c','#6a9a40'],grass:['#6aa23e','#4c8a30'],riv:['#4f9cc4','#bfe4f0'],wall:['#f4e8cc','#d8c39c'],tim:'#5a3a22',roof:['#b4553b','#a24a30','#c46b40','#8f553a','#b8623a'],spire:'#5a6478',win:'#3e5468',lit:0,rock:['#9a948a','#cfc8ba','#6d6a62'],fence:['#7a5434','#b58550','#4e3420'],sail:'#f2e8d4',tint:null},
+ eve:{sky:[[0,'#3b5a9a'],[.32,'#8e93c2'],[.6,'#f0a86e'],[.84,'#ffcf86'],[1,'#ffe3a8']],sun:'#fff2c4',glow:'#ffc468',rays:.2,cl:['#ffe2c0','#cf8478'],mtn:['#7c799e','#e0b0a0','#fae6d4'],mtn2:'#8f86a8',hz:'#ffd6a0',forest:['#2e4f2c','#4a6e34','#22401f'],hill:'#6a8a3c',mead:['#9cb24a','#cfc25c','#7e9a3e'],grass:['#78a03a','#577f2e'],riv:['#5f8fb8','#ffd59a'],wall:['#f8e2c0','#d4b08a'],tim:'#553420',roof:['#b8573a','#a04528','#cc723e','#8e5236','#c0603a'],spire:'#5a5470',win:'#4a4658',lit:.3,rock:['#8e8378','#e0bf9c','#5e564c'],fence:['#6e4a2c','#c08448','#45301c'],sail:'#f6e2c8',tint:'rgba(255,150,50,.08)'},
+ night:{sky:[[0,'#070e24'],[.55,'#1a2a54'],[1,'#34477a']],sun:null,glow:'#f4ecc8',rays:0,cl:['#34446c','#222f52'],mtn:['#222c4a','#34406a','#8792b8'],mtn2:'#2a3456',hz:'#3a4a78',forest:['#0f1e1c','#18302a','#0b1715'],hill:'#1a2e2a',mead:['#1d3a2c','#264534','#17301f'],grass:['#173220','#10281a'],riv:['#1f3460','#7f96c8'],wall:['#4c5268','#383d52'],tim:'#1c1c26',roof:['#3c2c38','#30252f','#43312e','#2c2531','#3a2a2a'],spire:'#262a3a',win:'#ffcf6a',lit:1,rock:['#3a3f4c','#5c6380','#262a34'],fence:['#2c2420','#4c3e32','#1c1612'],sail:'#6a6a78',tint:null}};
+const MBO={main:{p:'day',sun:[1390,245],L:'village',R:'church',riv:'mid',tree:1,pines:1,seed:77},
+ frei:{p:'eve',sun:[1330,330],L:'fields',R:'bridge',riv:'right',pines:1,seed:31},
+ profil:{p:'eve',sun:[1380,300],L:'flag',R:'bridge',riv:'right',flags:1,seed:55},
+ buch:{p:'night',moon:[1280,165],L:'village',R:'church',riv:'mid',seed:91},
+ hilfe:{p:'day',sun:[1240,225],L:'fields',R:'church',riv:'mid',mist:1,pines:1,seed:13}};
+const mbN=v=>Math.round(v*10)/10;
+function mbgScene(k){
+ if(k==='kampagne')return{sky:mbgMap()};
+ if(k==='szenario')return mbgSea();
+ const O=MBO[k]||MBO.main,P=MBP[O.p],r=mbgRng(O.seed),id='m'+k;
+ const g=(n,st)=>`<linearGradient id="${id}${n}" x1="0" y1="0" x2="0" y2="1">${st.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}"${a!=null?` stop-opacity="${a}"`:''}/>`).join('')}</linearGradient>`,u=n=>`url(#${id}${n})`;
+ const h1=x=>452-16*Math.sin(x/260)-9*Math.sin(x/97+1),h2=x=>505-20*Math.sin(x/330+2)-7*Math.sin(x/120),h3=x=>566-14*Math.sin(x/400+1);
+ const band=(f,fill)=>{let d=`M0 ${mbN(f(0))}`;for(let x=40;x<=1600;x+=40)d+=`L${x} ${mbN(f(x))}`;return`<path d="${d}V900H0Z" fill="${fill}"/>`;};
+ const pine=(x,y,s,c,c2)=>{x=mbN(x);y=mbN(y);const q=(a,b)=>`${mbN(x+a*s)} ${mbN(y+b*s)}`;return`<path d="M${q(0,-3.2)}L${q(.95,-1.25)}L${q(.5,-1.3)}L${q(1.2,0)}L${q(-1.2,0)}L${q(-.5,-1.3)}L${q(-.95,-1.25)}Z" fill="${c}"/>`+(c2?`<path d="M${q(0,-3.2)}L${q(.95,-1.25)}L${q(.5,-1.3)}L${q(1.2,0)}L${q(0,0)}Z" fill="${c2}" opacity=".55"/>`:'');};
+ const tree=(x,y,s,c1,c2)=>`<rect x="${mbN(x-s*.18)}" y="${mbN(y-s*1.3)}" width="${mbN(s*.36)}" height="${mbN(s*1.3)}" fill="${P.tim}"/><circle cx="${mbN(x)}" cy="${mbN(y-s*2.1)}" r="${mbN(s*1.35)}" fill="${c1}"/><circle cx="${mbN(x-s*.7)}" cy="${mbN(y-s*1.55)}" r="${mbN(s*.95)}" fill="${c1}"/><circle cx="${mbN(x+s*.55)}" cy="${mbN(y-s*2.45)}" r="${mbN(s*.85)}" fill="${c2}"/>`;
+ const dark=(hex,f)=>{const n=parseInt(hex.slice(1),16);return`rgb(${(n>>16&255)*f|0},${(n>>8&255)*f|0},${(n&255)*f|0})`;};
+ let sky='',cl='',land='',an='';
+ /* --- sky, sun or moon --- */
+ sky+=`<defs>${g('s',P.sky)}<radialGradient id="${id}gl"><stop offset="0" stop-color="${P.glow}" stop-opacity=".95"/><stop offset=".3" stop-color="${P.glow}" stop-opacity=".4"/><stop offset="1" stop-color="${P.glow}" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="900" fill="${u('s')}"/>`;
+ if(O.sun){const[sx,sy]=O.sun;let ry='';for(let i=0;i<18;i++){const a=i/18*Math.PI*2+.12,b=a+.06+(i%3)*.02;ry+=`M${sx} ${sy}L${(sx+Math.cos(a)*1100)|0} ${(sy+Math.sin(a)*1100)|0}L${(sx+Math.cos(b)*1100)|0} ${(sy+Math.sin(b)*1100)|0}Z`;}
+  sky+=`<circle cx="${sx}" cy="${sy}" r="460" fill="${u('gl')}"/><path d="${ry}" fill="${P.glow}" opacity="${P.rays}"/><circle cx="${sx}" cy="${sy}" r="50" fill="${P.sun}"/><circle cx="${sx}" cy="${sy}" r="70" fill="${P.sun}" opacity=".25"/>`;}
+ if(O.moon){const[mx,my]=O.moon;sky+=`<circle cx="${mx}" cy="${my}" r="190" fill="${u('gl')}" opacity=".25"/><circle cx="${mx}" cy="${my}" r="56" fill="#f6efd0"/><circle cx="${mx+24}" cy="${my-16}" r="50" fill="#0c1632"/>`;
+  for(let i=0;i<170;i++){const x=r()*1600,y=r()*470,z=r(),s=`<circle cx="${x|0}" cy="${y|0}" r="${mbN(.7+z*1.7)}" fill="#fff" opacity="${(.3+z*.6).toFixed(2)}"/>`;if(z>.88)an+=s.replace('<circle','<circle class="tw"');else sky+=s;}}
+ /* --- clouds (own layer, drifts without repainting the landscape) --- */
+ const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="10" cy="16" rx="125" ry="22" fill="${P.cl[1]}" opacity=".85"/><ellipse cx="-56" cy="2" rx="50" ry="30" fill="${P.cl[0]}"/><ellipse cx="4" cy="-14" rx="64" ry="44" fill="${P.cl[0]}"/><ellipse cx="68" cy="2" rx="50" ry="30" fill="${P.cl[0]}"/><ellipse cx="22" cy="18" rx="105" ry="14" fill="${P.cl[1]}" opacity=".6"/></g>`;
+ for(const[x,y,s]of[[170,110,1],[560,62,.7],[980,104,.85],[1290,70,.62],[1480,160,.8],[760,196,.5],[40,250,.6],[1180,230,.45]])cl+=cloud(x,y,s);
+ /* --- mountains --- */
+ const mtn=(pts,base,col,lit,snow,snowY)=>{let d=`M${pts[0][0]} ${base}`;for(const p of pts)d+=`L${p[0]} ${p[1]}`;let s=`<path d="${d}L${pts[pts.length-1][0]} ${base}Z" fill="${col}"/>`;
+  for(let i=1;i<pts.length-1;i++){const[px,py]=pts[i],[ax,ay]=pts[i-1],[bx,by]=pts[i+1];if(py>=ay||py>=by)continue;
+   s+=`<path d="M${px} ${py}L${bx} ${by}L${(px+(bx-px)*.3)|0} ${base}Z" fill="${lit}" opacity=".5"/><path d="M${px} ${py}L${ax} ${ay}L${(px-(px-ax)*.55)|0} ${base}L${(px-(px-ax)*.1)|0} ${base}Z" fill="#1a1830" opacity=".13"/><path d="M${px} ${py}L${(px-(px-ax)*.12)|0} ${(py+(base-py)*.55)|0}" stroke="#1a1830" stroke-opacity=".18" stroke-width="3" fill="none"/>`;
+   if(snow&&py<snowY){const L=(x0,y0,f,o)=>`${mbN(px+(x0-px)*f)} ${mbN(py+(y0-py)*f+(o||0))}`;s+=`<path d="M${px} ${py}L${L(bx,by,.46)}L${L(bx,by,.28,10)}L${px+5} ${py+(Math.min(by,ay)-py)*.36+6}L${L(ax,ay,.24,8)}L${L(ax,ay,.42)}Z" fill="${snow}"/>`;}}
+  return s;};
+ land+=`<defs>${g('hz',[[0,P.hz,0],[1,P.hz,.75]])}${g('md',[[0,P.mead[1]],[.5,P.mead[0]],[1,P.mead[2]]])}${g('rv',[[0,P.riv[1]],[1,P.riv[0]]])}${g('fg',[[0,P.grass[0]],[1,P.grass[1]]])}</defs>`;
+ land+=mtn([[760,470],[820,380],[900,352],[980,372],[1060,330],[1150,362],[1230,318],[1320,352],[1420,322],[1520,350],[1600,334]],480,P.mtn2,P.mtn[1],P.mtn[2],330);
+ land+=mtn([[0,350],[60,286],[140,236],[210,280],[300,160],[370,222],[440,146],[520,226],[600,196],[680,276],[760,298],[860,346],[960,380]],480,P.mtn[0],P.mtn[1],P.mtn[2],245);
+ land+=`<rect y="300" width="1600" height="190" fill="${u('hz')}"/>`;
+ /* --- forest hills --- */
+ land+=band(x=>h1(x)+10,P.forest[2]);
+ for(let x=0;x<1610;x+=9){if(r()<.85)land+=pine(x+r()*6,h1(x)+8+r()*22,4+r()*3.4,r()<.55?P.forest[0]:P.forest[2],r()<.5?P.forest[1]:'');}
+ land+=band(h2,P.hill);
+ for(let x=0;x<1610;x+=13){if(x>440&&x<1160&&r()<.7)continue;const y=h2(x)+6+r()*34,s=5+r()*4;land+=r()<.45?pine(x,y,s,P.forest[0],P.forest[1]):tree(x,y,s,P.forest[2],P.forest[1]);}
+ land+=band(h3,u('md'));
+ for(let i=0;i<14;i++){const x=r()*1600,y=590+r()*160;land+=`<ellipse cx="${x|0}" cy="${y|0}" rx="${(60+r()*120)|0}" ry="${(10+r()*16)|0}" fill="${r()<.5?P.mead[1]:P.mead[2]}" opacity=".45"/>`;}
+ /* --- fields --- */
+ if(O.L==='fields'){const F=O.p==='night'?['#3a3a2a','#2c3a24']:['#e0bf52','#a4be4e','#cfa244','#8fb452','#d8c46a'];for(let i=0;i<6;i++){const x=10+(i%3)*128,y=600+(i/3|0)*62;let s=`<path d="M${x} ${y}L${x+120} ${y-8}L${x+136} ${y+50}L${x+12} ${y+58}Z" fill="${F[i%F.length]}" stroke="${dark('#806030',.9)}" stroke-opacity=".35" stroke-width="2"/>`;for(let q=1;q<6;q++)s+=`<path d="M${x+q*2} ${y+q*9.6}L${x+122+q*2.6} ${y-8+q*9.6}" stroke="rgba(60,40,10,.16)" stroke-width="2.4"/>`;land+=s;}}
+ /* --- river --- */
+ const RV=O.riv==='right'?t=>[1000+400*t+50*Math.sin(t*4),505+395*t,8+210*Math.pow(t,1.5)]:t=>[820-110*t+70*Math.sin(t*5),505+395*t,8+190*Math.pow(t,1.6)];
+ {let A='',B='';const S=[];for(let i=0;i<=26;i++)S.push(RV(i/26));S.forEach(([x,y,w],i)=>{A+=(i?'L':'M')+mbN(x-w/2)+' '+mbN(y);});for(let i=S.length-1;i>=0;i--){const[x,y,w]=S[i];B+='L'+mbN(x+w/2)+' '+mbN(y);}
+  land+=`<path d="${A}${B}Z" fill="${u('rv')}" stroke="${dark(P.mead[2],.7)}" stroke-width="7" stroke-linejoin="round"/>`;
+  for(let i=0;i<22;i++){const t=.35+r()*.65,[x,y,w]=RV(t);land+=`<ellipse cx="${mbN(x+(r()-.5)*w*.6)}" cy="${mbN(y)}" rx="${mbN(w*(.08+r()*.14))}" ry="1.6" fill="${O.moon?'#cfd8ff':P.glow}" opacity="${(.35+r()*.4).toFixed(2)}"/>`;}}
+ if(O.R==='bridge'){const[x,y,w]=RV(.42),x0=x-w/2-46,x1=x+w/2+46,st=O.p==='night'?['#4a4c5c','#5e6276']:['#b9a58a','#dcc8a6'];let s=`<path d="M${mbN(x0)} ${mbN(y+22)}L${mbN(x0+20)} ${mbN(y-20)}L${mbN(x1-20)} ${mbN(y-20)}L${mbN(x1)} ${mbN(y+22)}Z" fill="${st[0]}"/><rect x="${mbN(x0+18)}" y="${mbN(y-30)}" width="${mbN(x1-x0-36)}" height="10" fill="${st[1]}"/>`;
+  const n=3,sp=(x1-x0-50)/n;for(let i=0;i<n;i++){const ax=x0+25+sp*(i+.5);s+=`<path d="M${mbN(ax-sp*.36)} ${mbN(y+22)}A${mbN(sp*.36)} 24 0 0 1 ${mbN(ax+sp*.36)} ${mbN(y+22)}Z" fill="${dark(P.riv[0],.55)}"/>`;}
+  for(let i=0;i<9;i++)s+=`<rect x="${mbN(x0+22+i*(x1-x0-44)/9)}" y="${mbN(y-16+(i%2)*14)}" width="${mbN((x1-x0)/14)}" height="6" fill="#000" opacity=".08"/>`;land+=s;}
+ /* --- buildings (half-timbered houses, church, mill, market) --- */
+ const bld=(x,y,fw,sw,h,rh,ro,s,win)=>{const top=y-h,ap=top-rh,cx=x+fw/2,lw=mbN(1.5*s);let o=`<ellipse cx="${mbN(x+(fw+sw)/2+4*s)}" cy="${mbN(y+1)}" rx="${mbN((fw+sw)*.62)}" ry="${mbN(4*s)}" fill="#000" opacity=".2"/>`;
+  o+=`<rect x="${mbN(x+fw)}" y="${mbN(top)}" width="${mbN(sw)}" height="${mbN(h)}" fill="${P.wall[0]}"/><path d="M${mbN(x)} ${mbN(y)}V${mbN(top)}L${mbN(cx)} ${mbN(ap)}L${mbN(x+fw)} ${mbN(top)}V${mbN(y)}Z" fill="${P.wall[1]}"/>`;
+  o+=`<path d="M${mbN(x+fw)} ${mbN(top)}V${mbN(y)}M${mbN(x+fw+sw)} ${mbN(top)}V${mbN(y)}M${mbN(x+fw)} ${mbN(top+h*.48)}H${mbN(x+fw+sw)}M${mbN(x+fw+sw*.5)} ${mbN(top)}V${mbN(y)}M${mbN(x+fw)} ${mbN(top+h*.48)}L${mbN(x+fw+sw*.5)} ${mbN(top)}M${mbN(x+fw+sw)} ${mbN(top+h*.48)}L${mbN(x+fw+sw*.5)} ${mbN(top)}M${mbN(x)} ${mbN(top)}H${mbN(x+fw)}" stroke="${P.tim}" stroke-width="${lw}" fill="none"/>`;
+  o+=`<path d="M${mbN(cx)} ${mbN(ap)}L${mbN(cx+sw)} ${mbN(ap)}L${mbN(x+fw+sw+3*s)} ${mbN(top+2*s)}L${mbN(x+fw+3*s)} ${mbN(top+2*s)}Z" fill="${ro}"/><path d="M${mbN(cx)} ${mbN(ap)}L${mbN(cx+sw)} ${mbN(ap)}L${mbN(cx+sw+1.6*s)} ${mbN(ap+5*s)}L${mbN(cx+1.6*s)} ${mbN(ap+5*s)}Z" fill="#fff" opacity=".16"/>`;
+  o+=`<path d="M${mbN(x-3*s)} ${mbN(top+2*s)}L${mbN(cx)} ${mbN(ap-1*s)}L${mbN(x+fw+3*s)} ${mbN(top+2*s)}" stroke="${dark(ro.startsWith('#')?ro:'#804030',.55)}" stroke-width="${mbN(2.4*s)}" fill="none" stroke-linejoin="round"/>`;
+  if(win!==false){const wc=P.win,ws=mbN(5.5*s);for(const f of[.18,.66])o+=`<rect x="${mbN(x+fw+sw*f)}" y="${mbN(top+h*.14)}" width="${ws}" height="${ws}" fill="${wc}"/>`;o+=`<rect x="${mbN(cx-3*s)}" y="${mbN(y-9*s)}" width="${mbN(6*s)}" height="${mbN(9*s)}" fill="${dark('#6a4428',O.p==='night'?.5:1)}"/><rect x="${mbN(cx-2.4*s)}" y="${mbN(ap+rh*.42)}" width="${mbN(4.8*s)}" height="${mbN(4.8*s)}" fill="${wc}"/>`;
+   if(P.lit>.9)o+=`<circle cx="${mbN(x+fw+sw*.45)}" cy="${mbN(top+h*.3)}" r="${mbN(16*s)}" fill="#ffc860" opacity=".16"/>`;}
+  return o;};
+ const house=(x,y,s,ri)=>bld(x,y,26*s,34*s,22*s,17*s,P.roof[ri%P.roof.length],s)+`<rect x="${mbN(x+13*s+34*s*.62)}" y="${mbN(y-22*s-17*s-4*s)}" width="${mbN(4*s)}" height="${mbN(9*s)}" fill="${dark('#8a6a52',O.p==='night'?.45:1)}"/>`;
+ const church=(x,y,s)=>{let o=bld(x+20*s,y,30*s,66*s,30*s,22*s,P.roof[1],s);const tw=22*s,th=86*s,tx=x,ty=y-th;
+  o+=`<rect x="${mbN(tx)}" y="${mbN(ty)}" width="${mbN(tw)}" height="${mbN(th)}" fill="${P.wall[1]}"/><rect x="${mbN(tx+tw)}" y="${mbN(ty)}" width="${mbN(10*s)}" height="${mbN(th)}" fill="${P.wall[0]}"/>`;
+  o+=`<path d="M${mbN(tx-3*s)} ${mbN(ty)}L${mbN(tx+16*s)} ${mbN(ty-58*s)}L${mbN(tx+tw+13*s)} ${mbN(ty)}Z" fill="${P.spire}"/><path d="M${mbN(tx+16*s)} ${mbN(ty-58*s)}L${mbN(tx+tw+13*s)} ${mbN(ty)}L${mbN(tx+tw)} ${mbN(ty)}Z" fill="#fff" opacity=".14"/>`;
+  o+=`<path d="M${mbN(tx+16*s)} ${mbN(ty-58*s)}V${mbN(ty-72*s)}M${mbN(tx+12*s)} ${mbN(ty-67*s)}H${mbN(tx+20*s)}" stroke="#d9b24a" stroke-width="${mbN(2*s)}"/><circle cx="${mbN(tx+tw/2)}" cy="${mbN(ty+16*s)}" r="${mbN(5.5*s)}" fill="#f1e3b8" stroke="${P.tim}" stroke-width="${mbN(1.2*s)}"/>`;
+  for(const f of[.45,.72])o+=`<path d="M${mbN(tx+tw/2-3*s)} ${mbN(ty+th*f+9*s)}V${mbN(ty+th*f+2*s)}A${mbN(3*s)} ${mbN(3*s)} 0 0 1 ${mbN(tx+tw/2+3*s)} ${mbN(ty+th*f+2*s)}V${mbN(ty+th*f+9*s)}Z" fill="${P.win}"/>`;
+  return o;};
+ const mill=(x,y,s)=>{const hy=y-64*s;let o=`<ellipse cx="${x}" cy="${y}" rx="${mbN(22*s)}" ry="${mbN(4*s)}" fill="#000" opacity=".2"/><path d="M${mbN(x-15*s)} ${y}L${mbN(x-9*s)} ${mbN(y-60*s)}L${mbN(x+9*s)} ${mbN(y-60*s)}L${mbN(x+15*s)} ${y}Z" fill="${P.wall[1]}"/><path d="M${x} ${y}L${x} ${mbN(y-60*s)}L${mbN(x+9*s)} ${mbN(y-60*s)}L${mbN(x+15*s)} ${y}Z" fill="${P.wall[0]}"/>`;
+  o+=`<path d="M${mbN(x-12*s)} ${mbN(y-59*s)}L${x} ${mbN(y-78*s)}L${mbN(x+12*s)} ${mbN(y-59*s)}Z" fill="${P.roof[0]}"/><rect x="${mbN(x-3.5*s)}" y="${mbN(y-12*s)}" width="${mbN(7*s)}" height="${mbN(12*s)}" fill="${dark('#6a4428',O.p==='night'?.5:1)}"/><rect x="${mbN(x-2.5*s)}" y="${mbN(y-40*s)}" width="${mbN(5*s)}" height="${mbN(6*s)}" fill="${P.win}"/>`;
+  let sa='';for(let a=0;a<4;a++)sa+=`<g transform="rotate(${a*90+20} ${x} ${mbN(hy)})"><rect x="${mbN(x-1.4*s)}" y="${mbN(hy-56*s)}" width="${mbN(2.8*s)}" height="${mbN(56*s)}" fill="${P.tim}"/><rect x="${mbN(x+1.4*s)}" y="${mbN(hy-52*s)}" width="${mbN(10*s)}" height="${mbN(40*s)}" fill="${P.sail}" opacity=".92"/><path d="M${mbN(x+1.4*s)} ${mbN(hy-42*s)}h${mbN(10*s)}M${mbN(x+1.4*s)} ${mbN(hy-32*s)}h${mbN(10*s)}M${mbN(x+1.4*s)} ${mbN(hy-22*s)}h${mbN(10*s)}" stroke="${P.tim}" stroke-width="${mbN(.9*s)}"/></g>`;
+  an+=`<g class="mw" style="transform-origin:${x}px ${mbN(hy)}px">${sa}</g><circle cx="${x}" cy="${mbN(hy)}" r="${mbN(3*s)}" fill="${P.tim}"/>`;return o;};
+ const stall=(x,y,s)=>{let o=`<path d="M${x} ${y}V${mbN(y-22*s)}M${mbN(x+34*s)} ${y}V${mbN(y-22*s)}" stroke="${P.tim}" stroke-width="${mbN(2.2*s)}"/><rect x="${mbN(x+2*s)}" y="${mbN(y-9*s)}" width="${mbN(30*s)}" height="${mbN(7*s)}" fill="#8a5a30"/>`;
+  for(let i=0;i<6;i++)o+=`<path d="M${mbN(x-3*s+i*6.6*s)} ${mbN(y-22*s)}L${mbN(x+1*s+i*6.6*s)} ${mbN(y-32*s)}L${mbN(x+7.6*s+i*6.6*s)} ${mbN(y-32*s)}L${mbN(x+3.6*s+i*6.6*s)} ${mbN(y-22*s)}Z" fill="${i%2?'#f3ead8':(O.p==='night'?'#5a2a2e':'#c23a34')}"/>`;return o;};
+ const items=[];const sc=y=>.62+(y-520)/240*.7;
+ const place=(x0,x1,y0,y1,n)=>{const pts=[];let tries=0;while(pts.length<n&&tries++<400){const x=x0+r()*(x1-x0),y=y0+r()*(y1-y0),s=sc(y);if(pts.some(p=>Math.abs(p[0]-x)<62*s&&Math.abs(p[1]-y)<26*s))continue;pts.push([x,y]);}return pts;};
+ if(O.L==='village'){items.push([505,()=>mill(200,h2(200)+12,1.25)]);for(const[x,y]of place(10,400,540,690,11))items.push([y,()=>house(x,y,sc(y),(x*7|0))]);}
+ if(O.L==='fields'){items.push([505,()=>mill(150,h2(150)+12,1.3)]);for(const[x,y]of place(250,420,560,640,4))items.push([y,()=>house(x,y,sc(y),(x*7|0))]);}
+ if(O.L==='flag')for(const[x,y]of place(10,330,560,640,4))items.push([y,()=>house(x,y,sc(y),(x*7|0))]);
+ {const cx=O.R==='church'?1330:1430,cy=O.R==='church'?585:560;items.push([cy,()=>church(cx,cy,sc(cy)*1.12)]);
+  const rx=O.riv==='right'?[[1180,1270],[1500,1590]]:[[1180,1590]];for(const[a,b]of rx)for(const[x,y]of place(a,b,530,690,O.riv==='right'?4:11)){if(Math.abs(x-cx)<90&&Math.abs(y-cy)<50)continue;items.push([y,()=>house(x,y,sc(y),(x*5|0))]);}
+  if(O.R==='church')items.push([668,()=>stall(1450,668,1.3)]);}
+ items.sort((a,b)=>a[0]-b[0]);for(const it of items)land+=it[1]();
+ /* --- foreground: grass mounds, fences, flowers, rocks --- */
+ const[bx,,bw]=RV(1),[mx,,mw]=RV(.74),xl=Math.min(bx-bw/2,mx-mw/2)-14,xr=Math.max(bx+bw/2,mx+mw/2)+14;
+ land+=`<path d="M0 900V772C140 758 300 770 ${mbN(xl-40)} 812L${mbN(xl)} 900Z" fill="${u('fg')}"/>`;
+ if(xr<1580)land+=`<path d="M${mbN(xr)} 900L${mbN(xr+40)} 812C1300 770 1460 756 1600 766V900Z" fill="${u('fg')}"/>`;
+ const fence=(xa,xb,ya,yb)=>{const n=Math.max(2,Math.round((xb-xa)/96)),Y=x=>ya+(yb-ya)*(x-xa)/(xb-xa);let o='';
+  for(const off of[-72,-38])o+=`<path d="M${mbN(xa)} ${mbN(Y(xa)+off)}L${mbN(xb)} ${mbN(Y(xb)+off)}L${mbN(xb)} ${mbN(Y(xb)+off+10)}L${mbN(xa)} ${mbN(Y(xa)+off+10)}Z" fill="${P.fence[0]}"/><path d="M${mbN(xa)} ${mbN(Y(xa)+off)}L${mbN(xb)} ${mbN(Y(xb)+off)}" stroke="${P.fence[1]}" stroke-width="2.5"/>`;
+  for(let i=0;i<=n;i++){const x=xa+(xb-xa)*i/n,y=Y(x);o+=`<rect x="${mbN(x-7)}" y="${mbN(y-96)}" width="14" height="100" fill="${P.fence[0]}"/><rect x="${mbN(x+2)}" y="${mbN(y-96)}" width="5" height="100" fill="${P.fence[1]}" opacity=".8"/><path d="M${mbN(x-8)} ${mbN(y-94)}L${mbN(x)} ${mbN(y-102)}L${mbN(x+8)} ${mbN(y-94)}Z" fill="${P.fence[2]}"/>`;}return o;};
+ land+=fence(-20,xl-70,848,876);if(xr<1500)land+=fence(xr+70,1620,872,846);
+ const FL=O.p==='night'?['#6a6a9a','#8a8ab0','#c8c8e8']:['#ff5a6a','#ffd84a','#ffffff','#ff8ad0','#b48aff','#ffa040'];
+ for(let i=0;i<90;i++){const left=r()<.6,x=left?r()*(xl-30):xr+30+r()*Math.max(0,1600-xr-30),y=815+r()*80;if(!left&&xr>1570)continue;land+=`<path d="M${x|0} ${y|0}l-2 -9M${x|0} ${y|0}l3 -11" stroke="${P.grass[1]}" stroke-width="1.6"/><circle cx="${x|0}" cy="${(y-10)|0}" r="${mbN(2.2+r()*2.6)}" fill="${FL[(r()*FL.length)|0]}"/>`;}
+ const rock=(x,y,s)=>`<path d="M${mbN(x-40*s)} ${y}L${mbN(x-34*s)} ${mbN(y-30*s)}L${mbN(x-8*s)} ${mbN(y-46*s)}L${mbN(x+26*s)} ${mbN(y-38*s)}L${mbN(x+42*s)} ${mbN(y-10*s)}L${mbN(x+44*s)} ${y}Z" fill="${P.rock[0]}"/><path d="M${mbN(x-8*s)} ${mbN(y-46*s)}L${mbN(x+26*s)} ${mbN(y-38*s)}L${mbN(x+42*s)} ${mbN(y-10*s)}L${mbN(x+8*s)} ${mbN(y-18*s)}Z" fill="${P.rock[1]}" opacity=".75"/><path d="M${mbN(x-40*s)} ${y}L${mbN(x-34*s)} ${mbN(y-30*s)}L${mbN(x-12*s)} ${mbN(y-12*s)}L${mbN(x-4*s)} ${y}Z" fill="${P.rock[2]}" opacity=".6"/><path d="M${mbN(x-34*s)} ${mbN(y-30*s)}L${mbN(x-8*s)} ${mbN(y-46*s)}L${mbN(x+4*s)} ${mbN(y-42*s)}L${mbN(x-20*s)} ${mbN(y-30*s)}Z" fill="${P.forest[1]}" opacity=".55"/>`;
+ land+=rock(70,900,1.7);if(xr<1450)land+=rock(1520,900,1.4);
+ /* --- flags (profile screen), pines and leaves that frame the picture --- */
+ if(O.flags){const ban=bannerURL(PROF.banner,false,240,144);for(const[x,y]of[[150,868],[1370,858]]){land+=`<rect x="${x-5}" y="${y-360}" width="10" height="360" fill="${P.fence[0]}"/><rect x="${x+1}" y="${y-360}" width="4" height="360" fill="${P.fence[1]}" opacity=".7"/><circle cx="${x}" cy="${y-364}" r="11" fill="#e2b84a"/>`;an+=`<image class="bw" href="${ban}" x="${x+4}" y="${y-352}" width="210" height="126"/>`;}}
+ if(O.pines){land+=pine(1572,792,52,P.forest[0],P.forest[1])+pine(1508,822,34,P.forest[2],P.forest[1]);}
+ if(O.tree){land+=`<path d="M-30 150C60 122 140 100 250 64C300 48 340 30 380 0" stroke="${P.tim}" stroke-width="12" fill="none"/><path d="M150 92C190 120 210 150 214 186" stroke="${P.tim}" stroke-width="6" fill="none"/>`;
+  const LC=[P.forest[2],P.forest[0],'#4a7a34','#6a983c','#9cbc52'],lv=[];
+  for(const[cx,cy,R]of[[-5,150,46],[50,118,44],[118,96,40],[186,74,40],[250,52,36],[312,28,32],[360,6,26],[20,40,52],[96,22,46],[172,6,40],[230,-8,30],[205,175,34],[150,140,30],[-10,230,34],[80,170,30]])for(let i=0;i<16;i++){const a=r()*6.283,d=Math.sqrt(r())*R,x=cx+Math.cos(a)*d,y=cy+Math.sin(a)*d*.75,t=Math.max(0,Math.min(4,Math.round(r()*2.2+((x-cx)/R-(y-cy)/R)*1.4+.6)));lv.push([t,`<ellipse cx="${x|0}" cy="${y|0}" rx="${(7+r()*8)|0}" ry="${(4+r()*5)|0}" transform="rotate(${(r()*180)|0} ${x|0} ${y|0})" fill="${LC[t]}"/>`]);}
+  lv.sort((a,b)=>a[0]-b[0]);for(const l of lv)land+=l[1];}
+ if(O.mist)land+=`<rect y="380" width="1600" height="330" fill="${u('hz')}" opacity=".7"/>`;
+ if(P.tint)land+=`<rect width="1600" height="900" fill="${P.tint}"/>`;
+ return{sky,cl,land,anim:an};}
+function mbgMap(){const id='mk',r=mbgRng(12);let s='';const done=CAMP.map(c=>c.m.every(m=>starsOf(m.id)>0));
+ const pts=[[170,690],[330,420],[800,800],[1290,560],[1430,235]];
+ s+=`<defs><radialGradient id="${id}p" cx=".5" cy=".45" r=".78"><stop offset="0" stop-color="#f3e4bc"/><stop offset=".62" stop-color="#e4cc92"/><stop offset=".9" stop-color="#b98f52"/><stop offset="1" stop-color="#6e4a22"/></radialGradient></defs><rect width="1600" height="900" fill="url(#${id}p)"/>`;
+ for(let i=0;i<26;i++){const x=r()*1600,y=r()*900;if(x>110&&x<1520&&y>150&&y<860)continue;s+=`<path d="M${x|0} ${y|0}q10 -8 20 0t20 0" fill="none" stroke="#6a7a7a" stroke-width="2.5" opacity=".6"/>`;}
+ s+=`<path d="M120 760C200 600 140 430 300 360C430 300 470 180 640 170C820 160 900 260 1060 220C1230 175 1330 120 1470 190C1560 240 1520 420 1460 520C1390 640 1440 760 1300 820C1100 880 900 850 700 860C480 870 220 880 120 760Z" fill="#dcc68e" stroke="#7a5a34" stroke-width="4"/><path d="M128 760C208 604 148 434 306 366" fill="none" stroke="#9ab8b0" stroke-width="10" opacity=".35"/>`;
+ s+=`<ellipse cx="560" cy="300" rx="70" ry="34" fill="#9fc0b2" stroke="#6a8a7e" stroke-width="3"/><path d="M560 334C540 420 470 470 420 560S300 700 230 760" fill="none" stroke="#7fa6a4" stroke-width="5" stroke-linecap="round"/>`;
+ const peak=(x,y,k)=>`<path d="M${x-22*k} ${y}L${x} ${y-34*k}L${x+22*k} ${y}Z" fill="#cdb27a" stroke="#6b4a2a" stroke-width="2.5"/><path d="M${x} ${y-34*k}L${x+22*k} ${y}L${x+5*k} ${y}Z" fill="#8a6a42" opacity=".55"/><path d="M${x-6*k} ${y-25*k}L${x} ${y-34*k}L${x+6*k} ${y-25*k}" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/>`;
+ for(const[cx,cy,n]of[[380,240,7],[1180,280,6],[1440,420,5],[230,520,4]])for(let i=0;i<n;i++)s+=peak(cx+(r()-.5)*170,cy+(r()-.5)*80,.8+r()*.6);
+ const tr=(x,y)=>`<path d="M${x} ${y}v-8" stroke="#5a4020" stroke-width="2"/><circle cx="${x}" cy="${y-13}" r="8" fill="#7f9a5a" stroke="#4a5a2a" stroke-width="2"/>`;
+ for(const[cx,cy,n]of[[220,620,14],[470,420,10],[1100,640,14],[1360,700,10],[700,780,8],[1280,420,8]])for(let i=0;i<n;i++)s+=tr((cx+(r()-.5)*170)|0,(cy+(r()-.5)*90)|0);
+ const vil=(x,y)=>`<path d="M${x-12} ${y}v-10l6 -7l6 7v10Z M${x+2} ${y}v-8l5 -6l5 6v8Z" fill="#b0563a" stroke="#5a3418" stroke-width="1.5"/>`;
+ let d=`M${pts[0].join(' ')}`;for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,e]=pts[i];d+=`Q${((a+c)/2+(i%2?-90:90))|0} ${((b+e)/2)|0} ${c} ${e}`;}
+ s+=`<path d="${d}" fill="none" stroke="#8a2a2a" stroke-width="5" stroke-dasharray="3 13" stroke-linecap="round"/>`;
+ pts.forEach(([x,y],i)=>{s+=vil(x+40,y+10)+`<circle cx="${x}" cy="${y+4}" r="34" fill="#000" opacity=".18"/><circle cx="${x}" cy="${y}" r="31" fill="${done[i]?'#e8b83a':'#f5ebd2'}" stroke="#6b4a2a" stroke-width="4"/><circle cx="${x}" cy="${y}" r="24" fill="none" stroke="#6b4a2a" stroke-width="1.5" opacity=".6"/><text x="${x}" y="${y+10}" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="28" fill="#4a2e14">${i+1}</text>`;});
+ s+=`<g transform="translate(1450 770)"><circle r="58" fill="#f1e2bc" stroke="#6b4a2a" stroke-width="3"/><circle r="46" fill="none" stroke="#6b4a2a" stroke-width="1.5"/><path d="M0 -70L11 0L0 70L-11 0Z" fill="#8a2a2a" stroke="#4a1a12" stroke-width="2"/><path d="M-70 0L0 11L70 0L0 -11Z" fill="#d8c08a" stroke="#6b4a2a" stroke-width="2"/><path d="M0 -70L11 0L0 0Z" fill="#5a1a14"/><circle r="6" fill="#e2b84a" stroke="#6b4a2a"/></g><text x="1450" y="686" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="24" fill="#6b4a2a">N</text>`;
+ s+=`<g transform="translate(140 130) rotate(-8)" fill="#7a5a34"><path d="M-40 8L40 8L28 26L-28 26Z"/><rect x="-2" y="-46" width="4" height="54"/><path d="M4 -42L36 0L4 0Z" fill="#efe2c2" stroke="#7a5a34" stroke-width="2"/><path d="M-4 -36L-30 0L-4 0Z" fill="#efe2c2" stroke="#7a5a34" stroke-width="2"/></g>`;
  return s;}
-function mbgSet(k){const it=$('#intro');if(!it)return;const key=k==='main'||!k?'main':k;if(MBG.k===key&&MBG.el&&MBG.el.isConnected)return;MBG.k=key;
- const d=document.createElement('div');d.className='mbg';d.innerHTML=`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${mbgSVG(key)}</svg>`;
+function mbgSea(){const id='ms';let s='',an='';const pine=(x,y,c)=>`<path d="M${x} ${y-60}L${x+18} ${y-10}L${x-18} ${y-10}Z" fill="${c}"/><rect x="${x-3}" y="${y-12}" width="6" height="12" fill="${c}"/>`;
+ s+=`<defs><linearGradient id="${id}k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f2d63"/><stop offset=".45" stop-color="#b9577a"/><stop offset=".72" stop-color="#f29a5a"/><stop offset="1" stop-color="#ffd99a"/></linearGradient><linearGradient id="${id}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a72"/><stop offset="1" stop-color="#25284f"/></linearGradient></defs><rect width="1600" height="900" fill="url(#${id}k)"/>`;
+ s+=`<circle cx="820" cy="600" r="96" fill="#ffd27a"/><circle cx="820" cy="600" r="160" fill="#ffd27a" opacity=".18"/>`;
+ let cl='';for(const[x,y,k]of[[220,150,1],[640,95,.8],[1080,170,1.15],[1420,110,.75]])cl+=`<g fill="#f6b08a" opacity=".6"><ellipse cx="${x}" cy="${y}" rx="${80*k}" ry="${24*k}"/><ellipse cx="${x-38*k}" cy="${y-12*k}" rx="${40*k}" ry="${24*k}"/><ellipse cx="${x+30*k}" cy="${y-18*k}" rx="${46*k}" ry="${30*k}"/></g>`;
+ let l=`<rect y="600" width="1600" height="300" fill="url(#${id}e)"/>`;for(let i=0;i<9;i++)l+=`<rect x="${820-90+i*6-(i%3)*20}" y="${618+i*24}" width="${180-i*14}" height="5" rx="2" fill="#ffc77a" opacity="${(.7-i*.06).toFixed(2)}"/>`;
+ l+=`<path d="M0 640C120 560 260 540 380 600L460 640Z" fill="#3a2944"/><path d="M1160 642C1260 560 1420 520 1600 590L1600 650Z" fill="#3a2944"/>`;for(const[x,y]of[[120,600],[180,590],[1330,575],[1400,570],[1480,580]])l+=pine(x,y,'#2c2036');
+ an+=`<g class="ship" fill="#2a1d30"><path d="M560 700L700 700L680 724L580 724Z"/><rect x="626" y="590" width="5" height="110"/><path d="M633 596L690 686L633 686Z"/><path d="M624 606L574 686L624 686Z"/></g>`;
+ return{sky:s,cl,land:l,anim:an};}
+function mbgWood(){if(MBG.wood)return MBG.wood;const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d'),r=mbgRng(9);
+ for(let p=0;p<8;p++){const y0=p*64,v=r()*16-8;x.fillStyle=`rgb(${66+v|0},${41+v*.7|0},${22+v*.4|0})`;x.fillRect(0,y0,512,64);
+  for(let gI=0;gI<30;gI++){const y=y0+3+r()*58,amp=.6+r()*2.4,fr=30+r()*70,ph=r()*6;x.strokeStyle=r()<.7?`rgba(24,12,4,${(.08+r()*.18).toFixed(2)})`:`rgba(150,100,55,${(.05+r()*.1).toFixed(2)})`;x.lineWidth=.6+r()*1.4;x.beginPath();x.moveTo(0,y);for(let xx=0;xx<=512;xx+=12)x.lineTo(xx,y+Math.sin(xx/fr+ph)*amp);x.stroke();}
+  if(r()<.55){const kx=40+r()*430,ky=y0+14+r()*36;for(let q=5;q>0;q--){x.strokeStyle=`rgba(20,10,3,${.12+q*.03})`;x.lineWidth=1;x.beginPath();x.ellipse(kx,ky,q*4.2,q*1.8,0,0,7);x.stroke();}}
+  const bj=60+r()*390;x.fillStyle='rgba(8,4,1,.55)';x.fillRect(0,y0,512,2);x.fillRect(bj,y0,2,64);x.fillRect(0,y0,2,64);x.fillStyle='rgba(255,220,160,.07)';x.fillRect(0,y0+2,512,1);}
+ for(let i=0;i<2400;i++){x.fillStyle=r()<.5?'rgba(0,0,0,.06)':'rgba(255,230,190,.035)';x.fillRect(r()*512,r()*512,1+r()*2,1);}
+ return MBG.wood=c.toDataURL('image/jpeg',.84);}
+const MB_CORNER='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#dcaa44"/><stop offset="1" stop-color="#8a5a18"/></linearGradient></defs><g fill="none" stroke="#2a1606" stroke-width="7" stroke-linecap="round"><path d="M5 56V17Q5 5 17 5H56"/></g><g fill="none" stroke="url(#g)" stroke-width="3.6" stroke-linecap="round"><path d="M5 56V17Q5 5 17 5H56"/><path d="M13 42V21Q13 13 21 13H42"/></g><g fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"><path d="M30 5c3 6 9 7 14 3M5 30c6 3 7 9 3 14"/></g><circle cx="13" cy="13" r="5.5" fill="url(#g)" stroke="#2a1606" stroke-width="1.6"/></svg>`);
+function mbgLogo(){const r=mbgRng(5);let gr='';for(let i=0;i<16;i++){const y=58+r()*138;gr+=`<path d="M36 ${y|0}C200 ${(y-5+r()*10)|0} 420 ${(y-5+r()*10)|0} 606 ${(y-2+r()*4)|0}" stroke="${r()<.7?'#2e1806':'#b07a42'}" stroke-width="${(.8+r()*1.6).toFixed(1)}" opacity="${(.2+r()*.25).toFixed(2)}" fill="none"/>`;}
+ return`<svg viewBox="0 0 640 236" aria-label="Neuland – Aufbauspiel"><defs><linearGradient id="lgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e5c2c"/><stop offset=".5" stop-color="#6c4220"/><stop offset="1" stop-color="#4a2a12"/></linearGradient><linearGradient id="lgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7c8"/><stop offset=".42" stop-color="#f6cb58"/><stop offset=".72" stop-color="#d9982c"/><stop offset="1" stop-color="#a6661a"/></linearGradient><filter id="lgS" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#160a02" flood-opacity=".75"/></filter></defs>
+ <g filter="url(#lgS)"><path d="M26 64L72 52L322 58L592 48L618 66L610 122L624 180L596 202L330 196L60 206L20 186L34 124Z" fill="url(#lgW)" stroke="#2a1608" stroke-width="4" stroke-linejoin="round"/></g>${gr}
+ <path d="M32 126L612 120" stroke="#2a1406" stroke-width="3" opacity=".75"/><path d="M32 129L612 123" stroke="#c08a50" stroke-width="1" opacity=".35"/><path d="M30 66L72 56L322 62L590 52L612 68" stroke="#c89058" stroke-width="2" fill="none" opacity=".55"/>
+ ${[[50,84],[52,170],[592,80],[594,172]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#3a2410" stroke="#c9a060" stroke-width="1.5"/>`).join('')}
+ <g transform="translate(320 46)" filter="url(#lgS)"><circle r="33" fill="#3a220e" stroke="url(#lgG)" stroke-width="5"/><path d="M0 -26L5 -5L26 0L5 5L0 26L-5 5L-26 0L-5 -5Z" transform="rotate(45)" fill="#b8822a" stroke="#4a2a0a" stroke-width="1.2"/><path d="M0 -46L8 -8L46 0L8 8L0 46L-8 8L-46 0L-8 -8Z" fill="url(#lgG)" stroke="#4a2a0a" stroke-width="1.6"/><circle r="5" fill="#fff4c0" stroke="#4a2a0a"/></g>
+ <text x="320" y="152" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="88" letter-spacing="3" fill="url(#lgG)" stroke="#3a1c06" stroke-width="3.5" paint-order="stroke" filter="url(#lgS)">Neuland</text>
+ <g stroke="url(#lgG)" stroke-width="3" fill="url(#lgG)"><path d="M128 181H180" fill="none"/><path d="M180 175L191 181L180 187Z"/><path d="M460 181H512" fill="none"/><path d="M460 175L449 181L460 187Z"/></g>
+ <text x="320" y="190" text-anchor="middle" font-family="Cinzel,serif" font-weight="800" font-size="28" letter-spacing="2" fill="url(#lgG)" stroke="#3a1c06" stroke-width="2" paint-order="stroke">Aufbauspiel</text></svg><div class="tag">— Bauen · Wirtschaften · Gestalten —</div>`;}
+function mbgSet(k){const it=$('#intro');if(!it)return;const key=MBO[k]||k==='kampagne'||k==='szenario'?k:'main';it.dataset.scr=k||'main';
+ if(!MBG.init){MBG.init=1;try{it.style.setProperty('--wood',`url(${mbgWood()})`);}catch(e){}it.style.setProperty('--corner',`url("${MB_CORNER}")`);const lg=$('#mlogo');if(lg)lg.innerHTML=mbgLogo();}
+ if(MBG.k===key&&MBG.el&&MBG.el.isConnected)return;MBG.k=key;const L=mbgScene(key);
+ const sv=(c,s)=>s?`<svg class="${c}" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">${s}</svg>`:'';
+ const d=document.createElement('div');d.className='mbg';d.innerHTML=sv('l0',L.sky)+sv('l1',L.cl)+sv('l2',L.land)+sv('l3',L.anim);
  it.insertBefore(d,it.firstChild);const old=MBG.el;MBG.el=d;requestAnimationFrame(()=>d.classList.add('on'));if(old)setTimeout(()=>old.remove(),650);}
+
 function renderMenu(){const el=$('#menu');if(!el)return;el.innerHTML=menuHTML();el.scrollTop=0;bindMenu(el);mbgSet(MENU);}
 function setBanner(o){Object.assign(PROF.banner,o);saveProf();if(!started){GAME.prof=JSON.parse(JSON.stringify(PROF));paintBanner();}renderMenu();}
 function bindMenu(el){el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sfx('click');const g=b.dataset.go;if(g==='szenario'&&!missionOpen(SCEN[0])){toast('🔒 Szenarien werden nach Kapitel 1 der Kampagne frei','bad');return;}MENU=g;renderMenu();});
