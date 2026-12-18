@@ -203,7 +203,7 @@ img.ri.th2{width:26px;height:26px;vertical-align:-8px;margin:-3px 0}
 #tut .voice{display:flex;gap:6px;margin-top:10px}
 #tut .voice .btn{padding:4px 8px;font-size:12px}
 @keyframes gin{from{opacity:0;transform:translateX(-14px)}to{opacity:1}}
-@media (max-width:760px){#guide{display:none!important}#tut::after{display:none}}
+@media (max-width:760px){#guide{width:96px}#gPort{width:88px;height:88px;border-width:3px}#tut::after{display:none}}
 #vign{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(20,12,4,.32) 100%)}
 @keyframes tin{from{opacity:0;transform:translateY(-8px)}to{opacity:1}}
 #trailer{position:fixed;inset:0;z-index:60;pointer-events:auto;cursor:pointer;transition:opacity .6s}#trailer.out{opacity:0;pointer-events:none}
@@ -261,7 +261,7 @@ body.trailer #topbar,body.trailer #speed,body.trailer #clock,body.trailer #missi
 #menu .mis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:6px}
 #menu .mi{display:flex;flex-direction:column;gap:3px;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(#4a3420,#2e2012);color:var(--txt);cursor:pointer;font:600 12.5px Nunito;transition:transform .12s}
 #menu .mi:hover:not(.lock){transform:translateY(-2px);box-shadow:0 0 0 2px rgba(241,220,168,.35)}
-#menu .mi b{color:var(--gold);font-size:13.5px}#menu .mi small{opacity:.75}#menu .mi.lock{opacity:.45;cursor:not-allowed}#menu .mi.next{background:linear-gradient(#f6dc8c,#d6a33e 55%,#a8741f);border-color:#fff0b8;color:#2a1a08;box-shadow:0 0 0 2px rgba(255,226,140,.35),0 6px 16px rgba(0,0,0,.45)}#menu .mi.next b{color:#2a1608}#menu .mi.next span{font-weight:800;color:#4a2a08}#menu .campgo{display:flex;justify-content:center;margin:14px 0 4px}#menu .campgo .go{font-size:15px;padding:11px 22px}#menu .mi .ow{color:#ffb08a;opacity:1}
+#menu .mi b{color:var(--gold);font-size:13.5px}#menu .mi small{opacity:.75}#menu .mi.lock{opacity:.45;cursor:not-allowed}#menu .mrow .mdel{padding:6px 10px;min-width:38px}#menu .mrow .mdel.warn{background:#8a2416;color:#fff;border-color:#ffb08a}#win .smenu{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding-bottom:10px;border-bottom:1px solid rgba(218,170,88,.35)}#menu .mi.next{background:linear-gradient(#f6dc8c,#d6a33e 55%,#a8741f);border-color:#fff0b8;color:#2a1a08;box-shadow:0 0 0 2px rgba(255,226,140,.35),0 6px 16px rgba(0,0,0,.45)}#menu .mi.next b{color:#2a1608}#menu .mi.next span{font-weight:800;color:#4a2a08}#menu .campgo{display:flex;justify-content:center;margin:14px 0 4px}#menu .campgo .go{font-size:15px;padding:11px 22px}#menu .mi .ow{color:#ffb08a;opacity:1}
 #menu ul{padding-left:18px;line-height:1.5;font-size:14px}#menu .keys{font-size:12.5px;opacity:.8}
 .stars{display:inline-flex;gap:1px;vertical-align:-3px}.stars .st img{width:15px;height:15px;filter:grayscale(1) brightness(.45)}.stars .st.on img{filter:none}
 #win .mhead{font:800 22px Cinzel;color:var(--gold);margin:2px 0 6px}
@@ -377,7 +377,7 @@ body{background:#b8d3dc}
   <button id="bBook" title="Sammelbuch">📖</button>
   <button id="bLog" title="Meldungen">📜</button>
   <button id="bGuide" title="Anleitung: Rohstoffe, Ketten, Steuerung">❔</button>
-  <button id="bSet" title="Einstellungen">⚙️</button>
+  <button id="bSet" title="Menü &amp; Einstellungen: Speichern, Hauptmenü, Ton">⚙️</button>
 </div>
 <div id="clock" class="panel"></div>
 <div id="fps" class="panel"></div>
@@ -2323,7 +2323,7 @@ function siteEval(type,t){const bt=BT[type];if(!bt.radius||t<0)return'';const R=
  else if(type==='bauernhof'){txt=`${a} Plätze für Felder`;q=a>=6?2:a>=3?1:0;}
  else if(type==='jaeger'){txt=`${a} Waldfelder für Wild`;q=a>=10?2:a>=4?1:0;}
  else return'';return` · Standort ${['🔴 schlecht','🟡 mittel','🟢 gut'][q]}: ${txt}`;}
-function roadHint(type,t){if(t<0||!SET.autoRoad||canPlace(type,t))return'';const fake={i:t%N,j:(t/N)|0,t,fp:fpTiles(t,BIG.has(type))};const p=autoRoad(fake);if(!p)return' · ⚠ Keine Strasse in der Nähe – bitte selbst verbinden';return p.length?` · 🛤️ Strasse wird automatisch verbunden (${p.length} Felder)`:' · 🛤️ an Strasse angeschlossen';}
+function roadHint(type,t){if(t<0||canPlace(type,t))return'';const fake={i:t%N,j:(t/N)|0,t,fp:fpTiles(t,BIG.has(type))};const p=autoRoad(fake);if(!p)return' · ⚠ Weit weg von jeder Strasse';return p.length?` · 🛤️ Danach Strasse bauen (R) – etwa ${p.length} Felder`:' · 🛤️ liegt direkt an einer Strasse';}
 // house upgrade
 function canUpgrade(b){return b.done&&b.type==='haus'&&hasTech('buergerhaus');}
 function upgradeCost(){const c={},a=BT.buergerhaus.cost,h=BT.haus.cost;for(const r in a){const v=a[r]-Math.floor((h[r]||0)/2);if(v>0)c[r]=v;}return c;}
@@ -2737,7 +2737,7 @@ function placeAt(type,t){const err=canPlace(type,t);if(err){toast('⛔ '+err,'ba
  const mv=moveFrom&&alive(moveFrom)&&moveFrom.type===type&&noMaterialYet(moveFrom)?moveFrom:null;// moving a site from the build list
  const nb=placeBuilding(type,t,false,mv?mv.cost:undefined);sfx('place',nb.x,nb.z);burst(nb.x,nb.y+.4,nb.z);
  if(mv){nb.ord=mv.ord??mv.id;nb.prio=mv.prio;nb.sitePaused=mv.sitePaused;nb.freeUnits=mv.freeUnits;demolish(mv,true);moveFrom=null;toast('↔ Baustelle '+BT[type].n+' verschoben','good',nb);}
- let road=[];if(SET.autoRoad!==false&&!connectedToStore(nb)){const p=autoRoad(nb);if(p&&p.length){for(const n of p)setRoad(n);rebuildRoads();road=p;}}pushUndo({kind:'build',id:nb.id,road});
+ pushUndo({kind:'build',id:nb.id,road:[]});if(!connectedToStore(nb)&&tutI<0&&(S.roadTip=(S.roadTip||0)+1)<=3)toast('🛤️ Jetzt noch eine Strasse bauen: Taste R, dann von einer Strasse bis vor die Baustelle ziehen.','',nb);
  const need=[];for(const r in nb.cost)if(totalStock(r)<nb.cost[r])need.push(RES[r].n);if(nb.freeUnits)toast('Startbonus: Dieses Gebäude kostet nichts','good');else if(need.length)toast('Baustelle gesetzt – es fehlen noch '+need.join(', '));if(!mv)chainToast(nb);return true;}
 /* drag a building card straight onto the map */
 let cardDrag=null,suppressCardClick=false;
@@ -3235,8 +3235,10 @@ function missionIntro(first){const m=MISSION;const c=m.camp?CAMP[m.ch]:null;
  MIS.forEach((g,i)=>h+=`<div class="row"><span>${i+1}. ${iconize(g.s)}</span></div>`);
  h+=`<div class="desc" style="margin-top:8px">${starsHTML(1)} geschafft · ${starsHTML(2)} unter ${fmtMS(m.t2)} · ${starsHTML(3)} unter ${fmtMS(m.t3)} (Spielzeit)</div>`;
  if(starsOf(m.id))h+=`<div class="desc">Deine beste Wertung: ${starsHTML(starsOf(m.id))}${PROG.best[m.id]?' · Bestzeit '+fmtMS(PROG.best[m.id]):''}</div>`;
- h+=`<div style="margin-top:12px"><button class="btn on" id="mgo">${first?'Los geht’s!':'Weiter'}</button></div>`;
- openWin(h,w=>{w.dataset.kind='mintro';$('#mgo').onclick=()=>{closeWin();if(first&&m.tut)tutGo(0);};});}
+ const ct=first&&m.camp&&CT[m.id];
+ h+=`<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn on" id="mgo">${first?'Los geht’s!':'Weiter'}${ct?' – mit Erklärung':''}</button>${ct?'<button class="btn" id="mgo2">Ohne Erklärung</button>':''}</div>`;
+ openWin(h,w=>{w.dataset.kind='mintro';const go=tut=>{closeWin();stopSpeech();$('#guide').style.display='none';if(tut)tutStart(CT[m.id](),'MISSION '+(m.ch+1)+'.'+(m.k+1));};$('#mgo').onclick=()=>go(!!ct);$('#wx').onclick=()=>go(!!ct);const b2=$('#mgo2');if(b2)b2.onclick=()=>go(false);
+  if(first)guideBeside((m.camp?'Kapitel '+(m.ch+1)+'. '+c.n+'. ':'')+m.n+'. '+m.intro);});}
 function missionBegin(){S.mt0=S.time;missionIntro(true);}
 function missionTime(){return S.time-(S.mt0||0);}
 function missionChip(){if(!MISSION||!started)return'';const t=missionTime(),m=MISSION;const st=S.misDone?S.misStars:t<=m.t3?3:t<=m.t2?2:1;
@@ -3268,7 +3270,7 @@ function menuHTML(){const P=PROF,B=P.banner;const head=`<div class="mhd"><img cl
    <button class="mode" data-go="szenario"><img class="mico" alt="" src="${bannerURL({shape:'pennant',c1:'#2f7a3a',c2:'#e0b02a',div:'none',sym:'star',sc:'#e0b02a'},true,72,120)}"><div class="t">Szenarien</div><div>Kurze Karten mit einem klaren Ziel und bis zu 3 Sternen.</div><div class="st">${scOpen?starsHTML(1)+' '+scS+' / '+SCEN.length*3:'🔒 nach Kapitel 1 der Kampagne'}</div></button>
    <button class="mode" data-go="frei"><img class="mico" alt="" src="${bannerURL(B,true,72,120)}"><div class="t">Freies Spiel</div><div>Baue frei, so wie du willst – mit 17 Aufgaben als Leitfaden.</div><div class="st">Inselreich oder grosse Insel</div></button></div>`;
   const rows=['frei','kampagne','szenario'].map(s=>[s,slotInfo(s)]).filter(x=>x[1]);
-  if(rows.length){h+=`<h4>FORTSETZEN</h4>`;for(const[s,inf]of rows)h+=`<div class="mrow"><b>${SLOTN[s]}</b><span class="mt">${esc(inf.txt)}</span><button class="btn on" data-load="${s}">${ic('play')} Fortsetzen</button></div>`;}
+  if(rows.length){h+=`<h4>FORTSETZEN</h4>`;for(const[s,inf]of rows)h+=`<div class="mrow"><b>${SLOTN[s]}</b><span class="mt">${esc(inf.txt)}</span><button class="btn on" data-load="${s}">${ic('play')} Fortsetzen</button><button class="btn mdel" data-del="${s}" title="Spielstand löschen">🗑</button></div>`;}
   h+=`<div class="mfoot"><button class="btn" data-go="profil">${ic('pin')} Name &amp; Banner</button><button class="btn" data-go="buch">${ic('star')} Sammelbuch</button><button class="btn" data-go="hilfe">${ic('info')} Anleitung</button></div>`;return h;}
  const back=`<button class="btn mback" data-go="main">← Zurück</button>`;
  if(MENU==='profil'){let h=back+`<h2 class="mh2">Name &amp; Banner</h2>
@@ -3549,6 +3551,7 @@ function renderMenu(){const el=$('#menu');if(!el)return;el.innerHTML=menuHTML();
 function setBanner(o){Object.assign(PROF.banner,o);saveProf();if(!started){GAME.prof=JSON.parse(JSON.stringify(PROF));paintBanner();}renderMenu();}
 function bindMenu(el){el.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sfx('click');const g=b.dataset.go;if(g==='szenario'&&!missionOpen(SCEN[0])){toast('🔒 Szenarien werden nach Kapitel 1 der Kampagne frei','bad');return;}MENU=g;renderMenu();});
  el.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{LS.set('neuland_pending',JSON.stringify({load:true,slot:b.dataset.load}));location.reload();});
+ el.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{sfx('click');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Wirklich löschen?';b.classList.add('warn');setTimeout(()=>{if(b.isConnected&&b.dataset.ok){delete b.dataset.ok;b.textContent='🗑';b.classList.remove('warn');}},4000);return;}LS.del(SLOTK[b.dataset.del]);renderMenu();});
  el.querySelectorAll('[data-mis]').forEach(b=>b.onclick=()=>{const m=missionById(b.dataset.mis);if(!m||!missionOpen(m))return;const has=slotInfo(m.camp?'kampagne':'szenario');
   if(has&&!b.dataset.ok){b.dataset.ok=1;b.insertAdjacentHTML('beforeend','<small class="ow">Ersetzt den gespeicherten Stand – nochmal klicken</small>');return;}launchMission(m);});
  const pp=$('#pPlayer');if(pp){pp.oninput=()=>{PROF.player=pp.value.trim();saveProf();if(!started)GAME.prof.player=PROF.player;};
@@ -3941,9 +3944,13 @@ function speakText(html){return html.replace(/<br\s*\/?>/gi,'. ').replace(/<[^>]
 function stopSpeech(){try{if('speechSynthesis' in window)speechSynthesis.cancel();}catch(e){}VOICE.talking=false;VOICE.queue=0;duck(false);}
 function duck(on){if(AU.ctx&&AU.mus)AU.mus.gain.value=SET.music*.32*(on?.35:1);}
 function say(text){stopSpeech();if(!SET.voice||!('speechSynthesis' in window)||!text)return;if(!VOICE.v)pickVoice();
- const parts=text.match(/[^.!?]+[.!?]*/g)||[text];VOICE.queue=parts.length;
+ // the voices of the browser load late: wait for them, otherwise a different, robotic default voice would speak
+ if(!VOICE.v&&!VOICE.waited){VOICE.waited=1;const tk=VOICE.tk=(VOICE.tk||0)+1;const go=()=>{if(VOICE.tk!==tk)return;VOICE.tk++;pickVoice();say(text);};try{speechSynthesis.addEventListener('voiceschanged',go,{once:true});}catch(e){}setTimeout(go,1500);return;}
+ VOICE.tk=(VOICE.tk||0)+1;
+ // longer pieces (whole sentences up to ~220 characters) sound smoother than one utterance per sentence
+ const sent=text.match(/[^.!?]+[.!?]*/g)||[text],parts=[];let cur='';for(const s of sent){if(cur&&(cur+s).length>220){parts.push(cur.trim());cur=s;}else cur+=s;}if(cur.trim())parts.push(cur.trim());VOICE.queue=parts.length;
  for(const p of parts){const u=new SpeechSynthesisUtterance(p.trim());u.lang=VOICE.v?VOICE.v.lang:'de-DE';if(VOICE.v)u.voice=VOICE.v;
-  u.rate=.97;u.pitch=VOICE.male?.95:.62;u.volume=1;
+  u.rate=.97;u.pitch=VOICE.v?(VOICE.male?.95:.62):.9;u.volume=1;
   u.onstart=()=>{VOICE.talking=true;duck(true);};u.onboundary=()=>{VOICE.kick=1;};
   u.onend=u.onerror=()=>{VOICE.queue--;if(VOICE.queue<=0){VOICE.talking=false;duck(false);}};
   try{speechSynthesis.speak(u);}catch(e){}}}
@@ -3956,7 +3963,9 @@ function guideAnim(t,rdt){const g=$('#guide');if(!g||g.style.display!=='block')r
  h.style.transform=`rotate(${(talk?Math.sin(t*2.3)*2.6:Math.sin(t*.8)*1).toFixed(2)}deg) translateY(${(talk?Math.sin(t*5.1)*.8:0).toFixed(2)}px)`;
  b.style.transform=`translateY(${(Math.sin(t*1.6)*1.4).toFixed(2)}px)`;
  const pp=document.getElementById('gPort');if(pp)pp.style.transform=`rotate(${(talk?Math.sin(t*2.3)*2.2:Math.sin(t*.8)*.8).toFixed(2)}deg) translateY(${(talk?-Math.abs(Math.sin(t*6.1))*2.5:Math.sin(t*1.6)*1.2).toFixed(2)}px) scale(${(1+(talk?Math.abs(Math.sin(t*5.3))*.015:0)).toFixed(3)})`;}
-function placeGuide(){const g=$('#guide'),box=$('#tut');if(!g||!box)return;const r=box.getBoundingClientRect();g.style.left=(r.right+16)+'px';g.style.top=Math.max(56,r.top-4)+'px';}
+function placeGuide(){const g=$('#guide'),box=$('#tut');if(!g||!box)return;const r=box.getBoundingClientRect();
+ if(r.right+190>innerWidth){g.style.left=Math.max(4,r.right-100)+'px';g.style.top=(r.bottom+6)+'px';}// narrow screens: small portrait right below the text
+ else{g.style.left=(r.right+16)+'px';g.style.top=Math.max(56,r.top-4)+'px';}}
 
 /* ================= TUTORIAL ================= */
 const firstOf=t=>{for(const b of buildings.values())if(b.type===t)return b;return null;};
@@ -3967,10 +3976,10 @@ const TUT=[
  {h:'Die Vorräte',b:'Oben siehst du die wichtigsten Waren in deinen Lagern, alle anderen zeigt der Knopf <b>Lager</b>. Am Anfang hast du einige <b>Bretter</b> und <b>Steine</b>. Daraus entstehen deine ersten Gebäude. Ganz rechts steht die Zahl deiner <b>Einwohner</b>. Freie Einwohner arbeiten als Träger.',next:true,hl:'#topbar'},
  {h:'Ein Holzfäller',b:'Holz ist der wichtigste Rohstoff. Klicke unten auf die Karte <b>Holzfäller</b>, oder zieh sie mit gedrückter Maustaste direkt in die Landschaft.<br><br>Tipp: Ein Rechtsklick auf eine Karte erklärt, wofür das Gebäude da ist.',todo:'Wähle den Holzfäller aus',hl:'.card[data-type="holzfaeller"]',enter:()=>{curCat=0;buildTabs();},check:()=>(tool==='build'&&buildType==='holzfaeller')||firstOf('holzfaeller')},
  {h:'Den Bauplatz wählen',b:'Die <b>grünen Punkte</b> zeigen alle möglichen Bauplätze. Der gelbe Kreis zeigt, wie weit der Holzfäller läuft. Setze ihn <b>nahe an den Wald</b> und nicht zu weit vom Hauptquartier entfernt.',todo:'Klicke auf einen grünen Bauplatz (oder lass die Karte dort los)',focus:()=>({x:tileCenter(forestT).x,z:tileCenter(forestT).z}),check:()=>firstOf('holzfaeller')},
- {h:'Strassen',b:'Jedes Gebäude braucht eine <b>Strasse</b> zum Hauptquartier, sonst kommen weder Bauarbeiter noch Bretter hin.<br><br>Liegt ein Weg in der Nähe, legt Neuland die Strasse <b>automatisch</b> an (beim Platzieren steht dann „🛤️ Strasse wird automatisch verbunden“). Zeigt eine Baustelle ein rotes <b>!</b>, fehlt die Verbindung: Dann wähle das Werkzeug <b>Strasse</b> (Taste R) und zieh sie selbst.',todo:'Sorge dafür, dass der Holzfäller verbunden ist',hl:'.tool[data-tool="road"]',arrow:()=>firstOf('holzfaeller'),focus:()=>firstOf('holzfaeller'),minT:7,check:()=>conn(firstOf('holzfaeller'))},
+ {h:'Strassen',b:'Jedes Gebäude braucht eine <b>Strasse</b> zum Hauptquartier, sonst kommen weder Bauarbeiter noch Bretter hin. Strassen baust du <b>selbst</b>: Wähle unten <b>Strasse</b> (Taste R), drück bei einer bestehenden Strasse die linke Maustaste und zieh bis direkt vor das Gebäude. Das rote <b>!</b> über der Baustelle verschwindet, sobald sie verbunden ist.',todo:'Verbinde den Holzfäller mit einer Strasse',hl:'.tool[data-tool="road"]',arrow:()=>firstOf('holzfaeller'),focus:()=>firstOf('holzfaeller'),minT:7,check:()=>conn(firstOf('holzfaeller'))},
  {h:'Es geht los!',b:'Ein <b>Bauarbeiter</b> mit orangem Helm macht sich auf den Weg, und blaue <b>Träger</b> bringen die Bretter aus dem Lager. Wenn du nicht warten willst, stell oben rechts auf <b>2×</b> oder <b>4×</b>.',todo:'Warte, bis der Holzfäller fertig gebaut ist',hl:'#speed',enter:()=>{if(tool==='road')setToolMode('select');},arrow:()=>firstOf('holzfaeller'),check:()=>{const b=firstOf('holzfaeller');return b&&b.done;}},
  {h:'Das Sägewerk',b:'Der Holzfäller bringt <b>Stämme</b>. Zum Bauen brauchst du aber <b>Bretter</b>. Die macht das <b>Sägewerk</b> aus Stämmen. Zieh ein Sägewerk zwischen Holzfäller und Hauptquartier.',todo:'Baue ein Sägewerk',hl:'.card[data-type="saegewerk"]',enter:()=>{curCat=0;buildTabs();},check:()=>firstOf('saegewerk')},
- {h:'Kurze Wege',b:'Auch das Sägewerk braucht eine Strasse – meist wurde sie schon automatisch angelegt. Selbst ziehen geht mit <b>R</b>: linke Maustaste gedrückt halten und bis direkt neben das Gebäude ziehen.<br><br>Tipp: Gebäude nahe beieinander an derselben Strasse sparen den Trägern viel Lauferei. <b>Strg+Z</b> nimmt eine falsch gesetzte Baustelle zurück.',todo:'Das Sägewerk ist verbunden',minT:7,hl:'.tool[data-tool="road"]',arrow:()=>firstOf('saegewerk'),focus:()=>firstOf('saegewerk'),check:()=>conn(firstOf('saegewerk'))},
+ {h:'Kurze Wege',b:'Auch das Sägewerk braucht eine Strasse. Wähle wieder <b>Strasse</b> (R): linke Maustaste gedrückt halten und bis direkt vor das Gebäude ziehen.<br><br>Tipp: Gebäude nahe beieinander an derselben Strasse sparen den Trägern viel Lauferei. <b>Strg+Z</b> nimmt eine falsch gesetzte Baustelle zurück.',todo:'Verbinde das Sägewerk mit einer Strasse',minT:7,hl:'.tool[data-tool="road"]',arrow:()=>firstOf('saegewerk'),focus:()=>firstOf('saegewerk'),check:()=>conn(firstOf('saegewerk'))},
  {h:'Gebäude ansehen',b:'Klicke ein Gebäude an, zum Beispiel das <b>Hauptquartier</b>. Rechts siehst du dann, was es gerade tut, welche Waren fehlen und wie weit eine Baustelle ist.',todo:'Klicke ein Gebäude an',enter:()=>{if(tool!=='select')setToolMode('select');},arrow:()=>hq,check:()=>!!selected},
  {h:'Die Wirtschaft wächst',b:'So funktioniert alles in Neuland: <b>Rohstoffe sammeln → verarbeiten → weitertragen</b>.<br><br>Als Nächstes brauchst du einen <b>Steinbruch</b> für Steine und einen <b>Förster</b>, der neue Bäume pflanzt. Später kommen Nahrung, Bergbau und Eisen dazu.',next:true},
  {h:'Deine Aufgaben',b:'Links oben stehen ab jetzt deine <b>Aufgaben</b>. Sie führen dich Schritt für Schritt über Forschung und Seefahrt bis zum Denkmal. Wenn „Träger fehlen“ erscheint, baue <b>Wohnhäuser</b> für mehr Einwohner. Arbeiter brauchen <b>Werkzeug</b> (Axt, Spitzhacke …), das sich abnutzt – später schmiedet es die Werkzeugschmiede. Ein Rechtsklick auf eine Baukarte zeigt Kosten, Rohstoffe und Werkzeug.<br><br>Viel Spass beim Aufbauen!',next:true,last:true,hl:'#mission'}];
@@ -3981,21 +3990,154 @@ const tutArrow=new THREE.Group();{const a=new THREE.Mesh(new THREE.ConeGeometry(
 tutArrow.visible=false;scene.add(tutArrow);
 function tutClearHL(){document.querySelectorAll('.tut-hl').forEach(e=>e.classList.remove('tut-hl'));}
 let tutT0=0;
-function tutGo(i){tutI=i;tutT0=performance.now();tutClearHL();const box=$('#tut');if(i<0||i>=TUT.length){tutI=-1;box.style.display='none';$('#guide').style.display='none';stopSpeech();tutArrow.visible=false;$('#mission').style.display='';return;}
- const st=TUT[i];if(st.enter)st.enter();if(st.hl&&/card|tool/.test(st.hl))buildMini(false);$('#mission').style.display=st.last?'':'none';box.style.left=st.last?'306px':'8px';
- box.innerHTML=`<div class="st">TUTORIAL · SCHRITT ${i+1} / ${TUT.length}</div><h3>${st.h}</h3><div class="b">${st.b}</div>${st.todo?`<div class="todo">👉 ${st.todo}</div>`:''}<div class="voice"><button class="btn" id="tutSay">🔊 Nochmal vorlesen</button><button class="btn" id="tutVoice">${SET.voice?'🔇 Stimme aus':'🗣️ Stimme an'}</button></div><div class="acts">${st.next?`<button class="btn on" id="tutNext">${st.last?'Los geht\'s!':'Weiter'}</button>`:''}<span style="flex:1"></span><button class="btn" id="tutSkip">Tutorial beenden</button></div>`;
+function tutGo(i){tutI=i;tutT0=performance.now();tutClearHL();const box=$('#tut');if(i<0||i>=TL.length){tutI=-1;box.style.display='none';$('#guide').style.display='none';stopSpeech();tutArrow.visible=false;$('#mission').style.display='';return;}
+ const st=TL[i];if(st.enter)st.enter();if(st.hl&&/card|tool/.test(st.hl))buildMini(false);$('#mission').style.display=st.last?'':'none';box.style.left=st.last&&innerWidth>760?'306px':'8px';
+ box.innerHTML=`<div class="st">${TLN} · SCHRITT ${i+1} / ${TL.length}</div><h3>${st.h}</h3><div class="b">${st.b}</div>${st.todo?`<div class="todo">👉 ${st.todo}</div>`:''}<div class="voice"><button class="btn" id="tutSay">🔊 Nochmal vorlesen</button><button class="btn" id="tutVoice">${SET.voice?'🔇 Stimme aus':'🗣️ Stimme an'}</button></div><div class="acts">${st.next?`<button class="btn on" id="tutNext">${st.last?'Los geht\'s!':'Weiter'}</button>`:''}<span style="flex:1"></span><button class="btn" id="tutSkip">Tutorial beenden</button></div>`;
  box.style.display='block';$('#guide').style.display='block';placeGuide();
  const txt=speakText(st.h+'. '+st.b+(st.todo?'. Deine Aufgabe: '+st.todo+'.':''));setTimeout(()=>{if(tutI===i)say(txt);},250);
  $('#tutSay').onclick=()=>say(txt);$('#tutVoice').onclick=()=>{SET.voice=!SET.voice;saveSet();if(SET.voice)say(txt);else stopSpeech();$('#tutVoice').textContent=SET.voice?'🔇 Stimme aus':'🗣️ Stimme an';};
  const nb=$('#tutNext');if(nb)nb.onclick=()=>tutGo(i+1);$('#tutSkip').onclick=()=>{tutGo(-1);toast('Tutorial beendet. Deine Aufgaben stehen links oben.');};
  if(st.focus){const f=st.focus();if(f){goal.tx=f.x;goal.tz=f.z;goal.dist=Math.min(goal.dist,34);}}}
-function tutTick(){if(tutI<0)return;const st=TUT[tutI];if(st.minT&&performance.now()-tutT0<st.minT*1000)return;
+function tutTick(){if(tutI<0)return;const st=TL[tutI];if(st.minT&&performance.now()-tutT0<st.minT*1000)return;
  if(st.hl){const el=document.querySelector(st.hl);if(el&&!el.classList.contains('tut-hl')){tutClearHL();el.classList.add('tut-hl');}}
  if(st.check&&st.check()){burst(hq.x,hq.y+2.5,hq.z);tutGo(tutI+1);}}
-function tutAnim(t){if(tutI<0){tutArrow.visible=false;return;}const st=TUT[tutI];const a=st.arrow&&st.arrow();if(!a){tutArrow.visible=false;return;}
+function tutAnim(t){if(tutI<0){tutArrow.visible=false;return;}const st=TL[tutI];const a=st.arrow&&st.arrow();if(!a){tutArrow.visible=false;return;}
  tutArrow.visible=true;tutArrow.position.set(a.x,(a.y!==undefined?a.y:heightAt(a.x,a.z))+3.4+Math.sin(t*4)*.3,a.z);tutArrow.rotation.y=t*1.5;}
 
 
+/* ================= CAMPAIGN TUTORIAL: every mission explained step by step by the guide (voice, portrait, arrow, highlights) ================= */
+let TL=TUT,TLN='TUTORIAL';
+function tutStart(list,label){TL=list;TLN=label;tutGo(0);}
+const CT={};
+{const memo=f=>{let v,at=-1e9;return()=>{const n=performance.now();if(n-at>1200){at=n;v=f();}return v;};};
+ const nearT=fn=>{let best=-1,bd=1e9;for(let t=0;t<NT;t++){if(!fn(t))continue;const d=(tI(t)-hq.i)**2+(tJ(t)-hq.j)**2;if(d<bd){bd=d;best=t;}}if(best<0)return null;const c=tileCenter(best);return{x:c.x,z:c.z,y:T.h[best]};};
+ const mtnPt=memo(()=>nearT(t=>T.type[t]===3&&!T.bld[t]));
+ const mtnOwned=()=>{for(let t=0;t<NT;t++)if(T.type[t]===3&&T.owned[t]&&!T.bld[t])return true;return false;};
+ const waterPt=memo(()=>nearT(t=>T.type[t]===0&&DIRS.some(([di,dj])=>{const i=tI(t)+di,j=tJ(t)+dj;return i>=0&&j>=0&&i<N&&j<N&&T.owned[j*N+i]&&T.type[j*N+i]!==0;})));
+ const rockPt=memo(()=>nearT(t=>T.rock[t]&&T.owned[t]));
+ const edgePt=memo(()=>nearT(t=>T.owned[t]&&T.type[t]!==0&&DIRS.some(([di,dj])=>{const i=tI(t)+di,j=tJ(t)+dj;return i>=0&&j>=0&&i<N&&j<N&&!T.owned[j*N+i];})));
+ const forestPt=()=>tileCenter(forestT);
+ const showCard=k=>()=>{if(tool==='road'||tool==='pave')setToolMode('select');curCat=BT[k].cat||0;buildTabs();buildMini(false);};
+ const ready=k=>{const b=firstOf(k);return b&&conn(b);};
+ const done=k=>{for(const b of buildings.values())if(b.type===k&&b.done)return true;return false;};
+ const winHas=s=>$('#win').style.display==='block'&&$('#win').textContent.slice(0,80).includes(s);
+ const N_=k=>BT[k].n,P=()=>GAME.prof&&GAME.prof.player?', '+GAME.prof.player:'';
+ // the three steps every new building needs: choose the card, place it, connect it with a road
+ const B3=(k,why,where,focus,roadTxt)=>[
+  {h:N_(k),b:why+'<br><br>Klicke unten auf die Karte <b>'+N_(k)+'</b> – oder zieh sie direkt in die Landschaft.',todo:'Wähle '+N_(k)+' aus',hl:`.card[data-type="${k}"]`,enter:showCard(k),check:()=>(tool==='build'&&buildType===k)||firstOf(k)},
+  {h:'Den Bauplatz wählen',b:where+' Die <b>grünen Punkte</b> zeigen, wo du bauen kannst.',todo:'Setze '+N_(k)+' auf einen grünen Bauplatz',focus,arrow:focus,check:()=>firstOf(k)},
+  {h:'Strasse bauen',b:roadTxt||('Jetzt braucht '+N_(k)+' eine <b>Strasse</b>. Wähle unten <b>Strasse</b> (Taste R) und zieh sie von einer bestehenden Strasse bis direkt vor das Gebäude. Solange ein rotes <b>!</b> über der Baustelle steht, fehlt die Verbindung.'),todo:'Verbinde '+N_(k)+' mit einer Strasse',hl:'.tool[data-tool="road"]',arrow:()=>firstOf(k),focus:()=>firstOf(k),check:()=>ready(k),enter:()=>{}}];
+ const ROAD1='Jedes Gebäude braucht eine <b>Strasse</b> zum Hauptquartier – sonst kommen weder Bauarbeiter noch Bretter hin. Strassen baust du <b>selbst</b>:<br>1. Unten auf <b>Strasse</b> klicken (oder Taste <b>R</b>).<br>2. Bei einer bestehenden Strasse die linke Maustaste drücken.<br>3. Mit gedrückter Taste bis direkt vor das Gebäude ziehen und loslassen.<br>Das rote <b>!</b> über der Baustelle verschwindet, sobald sie verbunden ist.';
+ const fin=(t,extra)=>({h:'Jetzt bist du dran'+P()+'!',b:t+(extra?'<br><br>'+extra:'')+'<br><br>Deine <b>Ziele</b> stehen links oben. Je schneller du sie schaffst, desto mehr <b>Sterne</b> gibt es. Die <b>Anleitung</b> öffnest du jederzeit mit dem ℹ-Knopf oben rechts.',next:true,last:true,hl:'#mission'});
+ const info=(h,b,o)=>Object.assign({h,b,next:true},o||{});
+ const WAIT=(k,t)=>({h:'Die Baustelle',b:t||('Ein <b>Bauarbeiter</b> mit orangem Helm kommt, und <b>Träger</b> bringen das Material. Wer nicht warten will, stellt oben rechts auf <b>2×</b> oder <b>4×</b>.'),todo:'Warte, bis '+N_(k)+' fertig ist',hl:'#speed',arrow:()=>firstOf(k),check:()=>done(k)});
+ const RES_=(h,b,id)=>({h,b,todo:'Öffne die Forschung und erforsche „'+TECH[id].n+'“',hl:'#bRes',check:()=>hasTech(id)});
+
+ CT.k1a=()=>[
+  info('Willkommen'+P()+'!','Ich bin <b>Bruno</b>, dein Vorarbeiter, und begleite dich durch die Kampagne. In dieser ersten Mission baust du deine <b>Holzproduktion</b> auf.<br><br>Die Kamera: <b>Linke Maustaste ziehen</b> verschiebt die Karte, das <b>Mausrad</b> zoomt, <b>rechte Maustaste ziehen</b> dreht die Ansicht. Auf dem Handy: ein Finger verschiebt, zwei Finger zoomen.'),
+  info('Dein Hauptquartier','Das ist dein <b>Hauptquartier</b>. Hier wohnen deine Siedler und hier lagern die Waren. Die blauen Pfosten zeigen die Grenze deines Landes – nur darin kannst du bauen.',{focus:()=>hq,arrow:()=>hq}),
+  info('Die Vorräte','Oben siehst du deine Waren. Am Anfang hast du einige <b>Bretter</b> und <b>Steine</b> – daraus entstehen die ersten Gebäude. Rechts steht die Zahl deiner <b>Einwohner</b>. Freie Einwohner arbeiten als Träger.',{hl:'#topbar'}),
+  ...B3('holzfaeller','Holz ist der wichtigste Rohstoff. Der <b>Holzfäller</b> fällt Bäume und liefert Stämme.','Setze ihn <b>nahe an den Wald</b>, aber nicht zu weit vom Hauptquartier. Der gelbe Kreis zeigt, wie weit er läuft.',forestPt,ROAD1),
+  WAIT('holzfaeller'),
+  ...B3('saegewerk','Der Holzfäller liefert <b>Stämme</b>. Zum Bauen brauchst du aber <b>Bretter</b> – die macht das <b>Sägewerk</b>.','Setze das Sägewerk <b>zwischen Holzfäller und Hauptquartier</b>. Kurze Wege machen die Träger schneller.',()=>firstOf('holzfaeller')),
+  {h:'Gebäude ansehen',b:'Klicke ein Gebäude an, zum Beispiel das <b>Sägewerk</b>. Rechts siehst du, was es gerade tut, was ihm fehlt und wie weit eine Baustelle ist.',todo:'Klicke ein Gebäude an',enter:()=>{if(tool!=='select')setToolMode('select');},arrow:()=>firstOf('saegewerk')||hq,check:()=>!!selected},
+  fin('Stelle jetzt <b>15 Bretter</b> her. Der Holzfäller fällt Bäume, das Sägewerk sägt – und die Träger bringen alles ins Lager.','Tipp: <b>Strg+Z</b> nimmt eine falsch gesetzte Baustelle zurück.')];
+ CT.k1b=()=>[
+  info('Stein und Wald','Bretter allein reichen nicht: Viele Gebäude brauchen auch <b>Steine</b>. Siehst du die grauen <b>Felsen</b>? Dort arbeitet der Steinbruch.',{focus:rockPt,arrow:rockPt}),
+  ...B3('steinbruch','Der <b>Steinbruch</b> baut Steine aus Felsen in der Nähe ab.','Setze ihn <b>nahe an die Felsen</b>.',rockPt),
+  info('Der Wald wächst nach','Jeder gefällte Baum fehlt dem Holzfäller. Ein <b>Förster</b> pflanzt neue Bäume – so geht dir das Holz nie aus.'),
+  ...B3('foerster','Der <b>Förster</b> pflanzt junge Bäume auf freie Wiesen.','Setze ihn <b>neben den Holzfäller</b> am Waldrand.',()=>firstOf('holzfaeller')||forestPt()),
+  fin('Stelle jetzt <b>12 Steine</b> her.','Tipp: Wird es dir zu langsam, stell oben rechts auf <b>2×</b> oder <b>4×</b>.')];
+ CT.k1c=()=>[
+  info('Neues Land','Dein Land ist klein. Die <b>blauen Pfosten</b> zeigen die Grenze. Ein <b>Wachturm</b> am Rand vergrössert dein Gebiet.',{focus:edgePt,arrow:edgePt}),
+  ...B3('turm','Der <b>Wachturm</b> schiebt deine Grenze nach aussen.','Setze ihn <b>möglichst an den Rand</b> deines Landes.',edgePt),
+  WAIT('turm','Sobald der Wachturm fertig ist, wächst dein Land. Stell ruhig auf <b>2×</b>.'),
+  info('Mehr Einwohner','Jede Werkstatt braucht einen Arbeiter, und Träger brauchst du auch. Ein <b>Wohnhaus</b> bringt <b>5 neue Einwohner</b> – sie kommen durch die Haustür heraus.'),
+  ...B3('haus','Das <b>Wohnhaus</b> ist das Zuhause deiner Siedler.','Wohnhäuser dürfen ruhig etwas abseits der Werkstätten stehen.',()=>hq),
+  fin('Baue noch <b>zwei weitere Wohnhäuser</b> – und vergiss die <b>Strassen</b> nicht.')];
+ CT.k1d=()=>[
+  info('Ein richtiges Dorf','Aus deinem Weiler soll ein <b>Dorf</b> werden. Der Knopf mit der Stufe oben zeigt dir genau, was dafür noch fehlt: mehr Einwohner und mehr Wohnhäuser.',{hl:'[data-stage]'}),
+  {h:'Pflastern',b:'Neue Strassen sind <b>Trampelpfade</b>. Gepflastert laufen die Träger <b>30 % schneller</b>. Wähle unten <b>Pflastern</b> (Taste T) und zieh über eine bestehende Strasse. Jedes Feld kostet 1 Stein.',todo:'Wähle Pflastern',hl:'.tool[data-tool="pave"]',check:()=>tool==='pave'||pavedNow()-(S.pave0||0)>0},
+  {h:'Die erste Pflasterstrasse',b:'Am meisten lohnt sich das Pflaster dort, wo viele Träger laufen: <b>direkt beim Hauptquartier</b>.',todo:'Pflastere 3 Felder beim Hauptquartier',focus:()=>hq,arrow:()=>hq,check:()=>pavedNow()-(S.pave0||0)>=3},
+  fin('Pflastere insgesamt <b>8 Felder</b> und baue <b>Wohnhäuser</b>, bis deine Siedlung ein Dorf ist.')];
+ CT.k2a=()=>[
+  info('Nahrung','Minen und viele Werkstätten brauchen <b>Nahrung</b>. Am einfachsten ist <b>Fisch</b>: Ein Fischer muss direkt am Wasser stehen.',{focus:waterPt,arrow:waterPt}),
+  ...B3('fischer','Der <b>Fischer</b> angelt am Ufer und fährt später auch mit dem Boot hinaus.','Setze ihn <b>direkt ans Ufer</b>.',waterPt),
+  fin('Baue einen <b>zweiten Fischer</b> und fange insgesamt <b>12 Fische</b>.')];
+ CT.k2b=()=>[
+  info('Brot in drei Schritten','Brot ist die beste Nahrung. Es entsteht in drei Schritten: <b>Bauernhof</b> → Getreide, <b>Mühle</b> → Mehl, <b>Bäckerei</b> → Brot.'),
+  ...B3('bauernhof','Der <b>Bauernhof</b> legt rund um sich Felder an und erntet Getreide.','Er braucht viel <b>freie, flache Wiese</b> um sich herum.',()=>hq),
+  ...B3('muehle','Die <b>Mühle</b> mahlt Getreide zu Mehl.','Setze sie <b>nahe an den Bauernhof</b>.',()=>firstOf('bauernhof')),
+  ...B3('baeckerei','Die <b>Bäckerei</b> backt aus Mehl Brot.','Setze sie <b>neben die Mühle</b>.',()=>firstOf('muehle')),
+  fin('Backe <b>8 Brote</b>. Die Felder brauchen etwas Zeit zum Wachsen – stell ruhig auf <b>2×</b>.')];
+ CT.k2c=()=>[
+  info('Kurze Wege','Je kürzer die Wege, desto schneller die Wirtschaft. Ein <b>Lagerhaus</b> nahe den Werkstätten spart den Trägern viele Schritte.'),
+  ...B3('lager','Ins <b>Lagerhaus</b> bringen die Träger Waren, statt bis zum Hauptquartier zu laufen.','Setze es <b>mitten zwischen die Werkstätten</b>.',()=>firstOf('saegewerk')||hq),
+  {h:'Pflastern',b:'Pflastere die Strassen, auf denen viel los ist. Wähle <b>Pflastern</b> (T) und zieh über die Strasse.',todo:'Pflastere die ersten Felder',hl:'.tool[data-tool="pave"]',check:()=>pavedNow()-(S.pave0||0)>=2},
+  fin('Pflastere <b>12 Felder</b> und stelle <b>25 Bretter</b> her.')];
+ CT.k2d=()=>[
+  info('Der Markttag','Ein <b>Marktplatz</b> lockt fahrende Händler an. Sie tauschen Waren, die du übrig hast, gegen Waren, die du brauchst.'),
+  ...B3('marktplatz','Der <b>Marktplatz</b> ist gross – er braucht 2 × 2 Felder.','Setze ihn <b>mitten ins Dorf</b>.',()=>hq),
+  info('Handeln','Am Markttag erscheint oben ein Knopf für den <b>Händler</b>. Klicke darauf und wähle ein Tauschgeschäft.',{hl:'#topbar'}),
+  fin('Tausche <b>2 Mal</b> beim Händler.')];
+ CT.k3a=()=>[
+  info('Ins Gebirge','<b>Kohle</b> und <b>Erz</b> liegen im grauen <b>Gebirge</b>. Liegt es ausserhalb deines Landes, baue zuerst einen Wachturm in seine Richtung.',{focus:mtnPt,arrow:mtnPt}),
+  {h:'Land bis ins Gebirge',b:'Setze einen <b>Wachturm</b> an den Rand deines Landes, auf der Seite des Gebirges. Wenn er fertig ist, gehört das Gebirge dir.',todo:'Erweitere dein Land bis ins Gebirge',hl:'.card[data-type="turm"]',enter:showCard('turm'),arrow:mtnPt,check:mtnOwned},
+  ...B3('kohlemine','Die <b>Kohlemine</b> fördert Kohle – sie muss im Gebirge stehen.','Die grünen Punkte erscheinen nur <b>im Gebirge</b>.',mtnPt),
+  ...B3('erzmine','Die <b>Erzmine</b> fördert Erz, ebenfalls im Gebirge.','Setze sie <b>neben die Kohlemine</b>.',()=>firstOf('kohlemine')||mtnPt()),
+  fin('Fördere je <b>5 Kohle und 5 Erz</b>. Bergleute brauchen <b>Nahrung</b> – deine Fischer liefern sie.')];
+ CT.k3b=()=>[
+  info('Eisen','Die <b>Schmelzhütte</b> macht aus Erz und Kohle <b>Eisen</b> – das Material für Werkzeuge.'),
+  ...B3('schmelze','Die <b>Schmelzhütte</b> braucht Erz und Kohle.','Setze sie <b>zwischen die Minen und das Lager</b>.',()=>firstOf('erzmine')||hq),
+  fin('Schmelze <b>8 Eisen</b>.')];
+ CT.k3c=()=>[
+  info('Eigene Werkzeuge','Werkzeuge nutzen sich ab. Ohne Werkzeug arbeiten deine Leute sehr langsam. Die <b>Werkzeugschmiede</b> stellt neue her.'),
+  ...B3('werkzeugschmiede','Die <b>Werkzeugschmiede</b> braucht Eisen und Bretter.','Setze sie <b>nahe ans Lager</b>.',()=>hq),
+  {h:'Automatisch schmieden',b:'Klicke die Werkzeugschmiede an. Im Modus <b>„Automatisch“</b> schmiedet sie genau das Werkzeug, das gerade fehlt.',todo:'Klicke die Werkzeugschmiede an',arrow:()=>firstOf('werkzeugschmiede'),enter:()=>{if(tool!=='select')setToolMode('select');},check:()=>selected&&selected.type==='werkzeugschmiede'},
+  fin('Schmiede <b>4 Werkzeuge</b>.')];
+ CT.k3d=()=>[
+  info('Wissen','Im <b>Lehrhaus</b> forschen Gelehrte. Jede Forschung kostet echte Waren und macht deine Siedlung stärker.'),
+  ...B3('lehrhaus','Das <b>Lehrhaus</b> ist gross – 2 × 2 Felder.','Setze es <b>nahe ans Hauptquartier</b>.',()=>hq),
+  WAIT('lehrhaus'),
+  {h:'Die Forschung',b:'Öffne oben rechts die <b>Forschung</b>. Dort wählst du, was als Nächstes erforscht wird.',todo:'Öffne die Forschung',hl:'#bRes',check:()=>winHas('Forschung')},
+  fin('Schliesse <b>2 Forschungen</b> ab.')];
+ CT.k4a=()=>[
+  info('Seile und Stoff','Für Schiffe braucht es <b>Seile</b> und <b>Segeltuch</b>. Hanf wird in der Seilerei zu Seilen, Wolle in der Weberei zu Stoff.'),
+  ...B3('seilerei','Die <b>Seilerei</b> dreht aus Hanf Seile.','Setze sie <b>nahe an den Bauernhof</b>.',()=>firstOf('bauernhof')||hq),
+  ...B3('weberei','Die <b>Weberei</b> webt aus Wolle Stoff.','Setze sie <b>neben die Seilerei</b>.',()=>firstOf('seilerei')||hq),
+  fin('Stelle je <b>4 Seile und 4 Stoff</b> her.','Fehlt etwas, zeigt dir ein Klick aufs Gebäude oder der Knopf <b>Was hakt?</b>, was zu tun ist.')];
+ CT.k4b=()=>[
+  info('Die Werft','Jetzt geht es aufs Meer! Zuerst brauchst du das Wissen für den <b>Schiffbau</b>.'),
+  RES_('Schiffbau erforschen','Öffne oben rechts die <b>Forschung</b> und wähle <b>Schiffbau</b>.','schiffbau'),
+  ...B3('werft','Die <b>Werft</b> baut Schiffe aus Brettern, Stoff und Seilen.','Sie muss <b>direkt am Meer</b> stehen.',waterPt),
+  fin('Lass dein <b>erstes Schiff</b> vom Stapel.','Für Expeditionen brauchst du später auch einen <b>Hafen</b> am Meer.')];
+ CT.k4c=()=>[
+  info('Neue Ufer','Auf anderen Inseln wartet neues Land. Dafür brauchst du einen <b>Hafen</b>.',{focus:waterPt,arrow:waterPt}),
+  ...B3('hafen','Vom <b>Hafen</b> aus starten Schiffe zu Expeditionen.','Er muss <b>direkt am Meer</b> stehen.',waterPt),
+  info('Die Expedition','Klicke den fertigen Hafen an und starte eine <b>Expedition</b>. Das Schiff sucht eine andere Insel und gründet dort einen <b>Aussenposten</b>.'),
+  fin('Gründe einen <b>Aussenposten</b> auf einer anderen Insel.')];
+ CT.k5a=()=>[
+  info('Gold','Auf dem <b>Goldberg</b> liegen Goldadern. Erweitere dein Land mit Wachtürmen bis dorthin.',{focus:mtnPt,arrow:mtnPt}),
+  {h:'Land bis ins Gebirge',b:'Setze einen <b>Wachturm</b> an den Rand deines Landes, Richtung Gebirge.',todo:'Erweitere dein Land bis ins Gebirge',hl:'.card[data-type="turm"]',enter:showCard('turm'),arrow:mtnPt,check:mtnOwned},
+  ...B3('goldmine','Die <b>Goldmine</b> fördert Golderz im Gebirge.','Die grünen Punkte erscheinen nur <b>im Gebirge</b>.',mtnPt),
+  ...B3('goldschmelze','Die <b>Goldschmelze</b> macht aus Golderz und Kohle Gold.','Setze sie <b>nahe an die Goldmine</b>.',()=>firstOf('goldmine')||hq),
+  fin('Schmelze <b>5 Gold</b>.')];
+ CT.k5b=()=>[
+  info('Das Stadtrecht','Mit dem <b>Stadtrecht</b> darfst du <b>Bürgerhäuser</b> bauen – grosse Häuser für 8 Einwohner.'),
+  RES_('Stadtrecht erforschen','Öffne die <b>Forschung</b> und wähle <b>„'+TECH.buergerhaus.n+'“</b>.','buergerhaus'),
+  ...B3('buergerhaus','Das <b>Bürgerhaus</b> ist gross – 2 × 2 Felder.','Setze es <b>mitten in die Stadt</b>.',()=>hq),
+  fin('Stelle das <b>Bürgerhaus</b> fertig.')];
+ CT.k5c=()=>[
+  info('Das Denkmal','Die Krönung deiner Stadt: ein prächtiges <b>Denkmal</b>. Dafür brauchst du das Wissen eines <b>Baumeisters</b>.'),
+  RES_('Baumeister erforschen','Öffne die <b>Forschung</b> und wähle <b>„'+TECH.baumeister.n+'“</b>.','baumeister'),
+  ...B3('denkmal','Das <b>Denkmal</b> ist gross – 2 × 2 Felder – und braucht viel Material.','Setze es <b>an einen schönen Platz mitten in der Stadt</b>.',()=>hq),
+  fin('Stelle das <b>Denkmal</b> fertig – dann hast du die Kampagne geschafft!')];}
+// the guide reads a text aloud next to an open window (mission intro)
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#sMenu,#sSave2');if(!t)return;sfx('click');const ok=saveGame(true);if(t.id==='sMenu')setTimeout(()=>location.reload(),ok?500:0);});
+function guideBeside(text){const g=$('#guide'),w=$('#win');if(!g||!w)return;const r=w.getBoundingClientRect();g.style.display='block';
+ if(r.left>200){g.style.transform='';g.style.left=(r.left-190)+'px';g.style.top=Math.max(56,r.top)+'px';}
+ else{g.style.transform='';g.style.left=Math.max(4,r.right-100)+'px';g.style.top=(r.top>110?r.top-98:Math.min(innerHeight-110,r.bottom+6))+'px';}// narrow screens: small portrait above (or below) the window
+ setTimeout(()=>say(speakText(text)),250);}
 /* ================= DAY / NIGHT ================= */
 const DAYLEN=480,SKYC={day:[0x4a8bd6,HOR,0xa9cde0],dusk:[0x4a5f9a,0xf2b27a,0x9a8a9a],night:[0x0a1430,0x2a3a5e,0x18223c]};
 const _ca=new THREE.Color(),_cb=new THREE.Color(),_cc=new THREE.Color();
@@ -4184,21 +4326,21 @@ async function audioSelfTest(){const OC=window.OfflineAudioContext||window.webki
 
 /* ================= WINDOWS: settings, statistics, log ================= */
 function openWin(html,after){const w=$('#win');w.dataset.kind='';w.classList.remove('wide');w.innerHTML='<button class="x" id="wx">×</button>'+html;w.style.display='block';$('#wx').onclick=closeWin;if(after)after(w);}
-function closeWin(){$('#win').style.display='none';}
-function showSettings(){openWin(`<h2>Einstellungen</h2><button class="btn" id="sGuide" style="margin:0 0 6px">📖 Anleitung öffnen</button>
+function closeWin(){$('#win').style.display='none';if(typeof tutI!=='undefined'&&tutI<0&&$('#guide')&&$('#guide').style.display==='block'){$('#guide').style.display='none';stopSpeech();}}
+function showSettings(){openWin(`<h2>Menü &amp; Einstellungen</h2><div class="smenu"><button class="btn on" id="sMenu">🏠 Speichern &amp; Hauptmenü</button><button class="btn" id="sSave2">💾 Speichern</button><button class="btn" id="sGuide">📖 Anleitung</button></div>
  <h4>TON – MISCHPULT</h4>${Object.entries(BUS_N).map(([k,n])=>`<div class="row"><span>${n}</span><input type="range" min="0" max="1" step=".05" data-vol="${k}" value="${SET.vol[k]??1}"></div>`).join('')}
  <button class="btn sm" id="sTest" style="margin:4px 0">🔊 Ton prüfen</button>
  <div class="row"><span>Sprecher im Tutorial (Stimme)</span><input type="checkbox" id="sVoice" ${SET.voice?'checked':''}></div>
  <div class="row"><span>Stumm (Taste M)</span><input type="checkbox" id="sMute" ${SET.mute?'checked':''}></div>
- <h4>SPIEL</h4><div class="row"><span>Tag-Nacht-Wechsel</span><input type="checkbox" id="sDN" ${SET.daynight?'checked':''}></div><div class="row"><span>Wetter (Regen, Gewitter)</span><input type="checkbox" id="sWx" ${SET.weather!==false?'checked':''}></div><div class="row"><span>Neue Gebäude automatisch an die Strasse anschliessen</span><input type="checkbox" id="sAR" ${SET.autoRoad!==false?'checked':''}></div><div class="row"><span>Trailer beim Öffnen zeigen</span><input type="checkbox" id="sTr" ${SET.trailer!==false?'checked':''}></div>
+ <h4>SPIEL</h4><div class="row"><span>Tag-Nacht-Wechsel</span><input type="checkbox" id="sDN" ${SET.daynight?'checked':''}></div><div class="row"><span>Wetter (Regen, Gewitter)</span><input type="checkbox" id="sWx" ${SET.weather!==false?'checked':''}></div><div class="row"><span>Trailer beim Öffnen zeigen</span><input type="checkbox" id="sTr" ${SET.trailer!==false?'checked':''}></div>
  <div class="row"><span>Kamera am Bildschirmrand bewegen</span><input type="checkbox" id="sEdge" ${SET.edge?'checked':''}></div>
  <div class="row"><span>Kamera-Tempo</span><input type="range" min=".4" max="2.5" step=".1" id="sCam" value="${SET.camSpeed}"></div>
  <div class="row"><span>Bildrate anzeigen (Taste F)</span><input type="checkbox" id="sFps" ${SET.fps?'checked':''}></div>
  <h4>SPIELSTAND</h4><div class="row"><span>Karten-Code</span><b>${seed}</b></div>
  <div class="row"><span>Automatisch gespeichert wird alle 45 Sekunden.</span><button class="btn" id="sSave">💾 Jetzt speichern</button></div>
  <div class="row"><span>Neue Karte beginnen (dein gespeicherter Stand bleibt, bis du dort baust)</span><button class="btn" id="sNew">Neues Spiel</button></div>`,()=>{
- const upd=()=>{document.querySelectorAll('#win [data-vol]').forEach(e=>SET.vol[e.dataset.vol]=+e.value);SET.music=SET.vol.mus;SET.sfx=.7;SET.weather=$('#sWx').checked;SET.trailer=$('#sTr').checked;SET.autoRoad=$('#sAR').checked;SET.mute=$('#sMute').checked;SET.daynight=$('#sDN').checked;SET.edge=$('#sEdge').checked;SET.camSpeed=+$('#sCam').value;SET.fps=$('#sFps').checked;SET.voice=$('#sVoice').checked;if(!SET.voice)stopSpeech();saveSet();applyVol();$('#fps').style.display=SET.fps?'block':'none';lastDN=-1;};
- for(const id of['sAR','sTr','sWx','sMute','sDN','sEdge','sCam','sFps','sVoice'])$('#'+id).oninput=upd;document.querySelectorAll('#win [data-vol]').forEach(e=>e.oninput=upd);
+ const upd=()=>{document.querySelectorAll('#win [data-vol]').forEach(e=>SET.vol[e.dataset.vol]=+e.value);SET.music=SET.vol.mus;SET.sfx=.7;SET.weather=$('#sWx').checked;SET.trailer=$('#sTr').checked;SET.mute=$('#sMute').checked;SET.daynight=$('#sDN').checked;SET.edge=$('#sEdge').checked;SET.camSpeed=+$('#sCam').value;SET.fps=$('#sFps').checked;SET.voice=$('#sVoice').checked;if(!SET.voice)stopSpeech();saveSet();applyVol();$('#fps').style.display=SET.fps?'block':'none';lastDN=-1;};
+ for(const id of['sTr','sWx','sMute','sDN','sEdge','sCam','sFps','sVoice'])$('#'+id).oninput=upd;document.querySelectorAll('#win [data-vol]').forEach(e=>e.oninput=upd);
  $('#sTest').onclick=()=>{audioInit();if(AU.ctx&&AU.ctx.state==='suspended')AU.ctx.resume();const ks=['chop','anvil','saw','cow','sheep','chicken','bird','step','door','gull'];ks.forEach((k,i)=>setTimeout(()=>{AU.last[k]=0;sfx(k,cam.tx+Math.sin(i)*4,cam.tz+Math.cos(i)*4,{surf:'road'});},i*450));};
  $('#sSave').onclick=()=>saveGame(true);$('#sNew').onclick=()=>{saveGame(false);location.reload();};});}
 function showStats(){const win=300,since=S.time-win,cntR={};for(const[t,r]of S.prodLog)if(t>=since)cntR[r]=(cntR[r]||0)+1;
@@ -4221,7 +4363,8 @@ $('#fps').style.display=SET.fps?'block':'none';
 /* ================= LOOP ================= */
 let last=performance.now(),acc=0,uiAcc=0,simT=0,miniAcc=0;
 const warnSprites=new Map();
-function update(dt){S.time+=dt;acc+=dt;S.shipT=(S.shipT||0)+dt;if(S.shipT>2){S.shipT=0;planShips();}for(const sh of ships){updShip(sh,dt);runShipTask(sh,dt);}updTrader(dt);S.rockT+=dt;if(S.rockT>70){S.rockT=0;regrowRock();}
+function update(dt){S.time+=dt;if(MISSION&&tutI>=0&&TL[tutI]&&TL[tutI].next)S.mt0=(S.mt0||0)+dt;// reading the guide does not cost mission time
+ acc+=dt;S.shipT=(S.shipT||0)+dt;if(S.shipT>2){S.shipT=0;planShips();}for(const sh of ships){updShip(sh,dt);runShipTask(sh,dt);}updTrader(dt);S.rockT+=dt;if(S.rockT>70){S.rockT=0;regrowRock();}
  if(acc>=.5){acc=0;dispatch();}
  for(const b of [...buildings.values()]){if(!b.alive)continue;if(!b.done){updSite(b,dt);continue;}const k=BT[b.type].kind;if(k==='gather')updGather(b,dt);else if(k==='process')updProcess(b,dt);}
  ecoTick(dt);
@@ -4393,7 +4536,7 @@ addEventListener('keydown',e=>{if(TR.on&&(e.key==='Escape'||e.key==='Enter'||e.k
 let trSeen=false;try{trSeen=!!sessionStorage.getItem('nl_tr');}catch(e){}
 if(!LOADING&&!GAME.go&&!trSeen&&SET.trailer!==false&&!(navigator.webdriver&&!location.hash.includes('trailer'))){try{sessionStorage.setItem('nl_tr','1');}catch(e){}startTrailer();}
 if(SET.gfx==='mittel'||SET.gfx==='einfach')setQuality(SET.gfx,true);// remembered graphics level
-window.__game={PERF,perfTick,setQuality,renderer,scene,camera,sun,makeModel,makeSettler,visuals,drawMini,updTop,updMission,refreshWin,renderInfo,dbg:{get ftAvg(){return ftAvg;},set ftAvg(v){ftAvg=v;}},doUndo,UNDO,autoRoad,placeAt,upgradeHouse,problems,copyCfgAll,siteEval,TR,startTrailer,endTrailer,trailerTick,audioSelfTest,WX:()=>WX,setWeather,zoneScan,RQ,startResearch,cancelResearch,showResearch,labs,TOOLS,pickRecipe,toolsMade,cfg,lim,stockInfo,prodStop,curOut,showMgr,showEco,refreshWin,ecoDyn,mgrDyn,bStatus,ECO:()=>ECO,select:b=>select(b),S,T,BT,buildings,settlers,placeBuilding,dispatch,update,hq:()=>hq,canPlace,canRoad,rebuildRoads,bfsPath,tileCenter,N,recomputeTerritory,totalStock,start:()=>{started=true;},S2:()=>S,ships,transfers,startExpedition,planShips,makeShip,harborList,hasTech,TECH,researchTick,ISL,COMPS,MAPTYPE,saveGame,serialize,applySave,regrowRock,LOADING,seed,costFor,tutGo:i=>tutGo(i),tutI:()=>tutI,tutTick:()=>tutTick(),goal,cam,toast,setToolMode,clickAt,demolish,completeBuilding,advanceStage,showStages,marketStart,marketEnd,marketB,MKT,showMarket,STAGES,stageTick,updBubbles,BUB,startCarry,showCart,sitesRows,setBP,GAME,PROG,MIS,CAMP,SCEN,missionDone,launchMission,missionTime,preBuild,renderMenu,beginNow,paintBanner,lockOf,goodOpen,FOG,TRE,EV,EVENTS,BEAU,BOOK,bookCheck,ROOFC,setRoof,roofOpen,BAT,batchOff,batchTick,GPUINFO,SOFTGPU,maxPR,NAV,navPath,routeOut,routeIn,tilesToPts,doorPt,MBG,mbgSet,issues,showHakt,chainLines,autoRecipe,reveal,treClick,newWish,fulfilWish,beautyOf,selectSettler,sDoing,repairHouse,get mi(){return mi;},get MISSION(){return MISSION;}};
+window.__game={PERF,perfTick,setQuality,renderer,scene,camera,sun,makeModel,makeSettler,visuals,drawMini,updTop,updMission,refreshWin,renderInfo,dbg:{get ftAvg(){return ftAvg;},set ftAvg(v){ftAvg=v;}},doUndo,UNDO,autoRoad,placeAt,upgradeHouse,problems,copyCfgAll,siteEval,TR,startTrailer,endTrailer,trailerTick,audioSelfTest,WX:()=>WX,setWeather,zoneScan,RQ,startResearch,cancelResearch,showResearch,labs,TOOLS,pickRecipe,toolsMade,cfg,lim,stockInfo,prodStop,curOut,showMgr,showEco,refreshWin,ecoDyn,mgrDyn,bStatus,ECO:()=>ECO,select:b=>select(b),S,T,BT,buildings,settlers,placeBuilding,dispatch,update,hq:()=>hq,canPlace,canRoad,rebuildRoads,bfsPath,tileCenter,N,recomputeTerritory,totalStock,start:()=>{started=true;},S2:()=>S,ships,transfers,startExpedition,planShips,makeShip,harborList,hasTech,TECH,researchTick,ISL,COMPS,MAPTYPE,saveGame,serialize,applySave,regrowRock,LOADING,seed,costFor,tutGo:i=>tutGo(i),tutI:()=>tutI,tutTick:()=>tutTick(),goal,cam,toast,setToolMode,clickAt,demolish,completeBuilding,advanceStage,showStages,marketStart,marketEnd,marketB,MKT,showMarket,STAGES,stageTick,updBubbles,BUB,startCarry,showCart,sitesRows,setBP,GAME,PROG,MIS,CAMP,SCEN,missionDone,launchMission,missionTime,preBuild,renderMenu,beginNow,paintBanner,lockOf,goodOpen,FOG,TRE,EV,EVENTS,BEAU,BOOK,bookCheck,ROOFC,setRoof,roofOpen,BAT,batchOff,batchTick,GPUINFO,SOFTGPU,maxPR,CT,tutStart,NAV,navPath,routeOut,routeIn,tilesToPts,doorPt,MBG,mbgSet,issues,showHakt,chainLines,autoRecipe,reveal,treClick,newWish,fulfilWish,beautyOf,selectSettler,sDoing,repairHouse,get mi(){return mi;},get MISSION(){return MISSION;}};
 })();
 </script>
 </body>
